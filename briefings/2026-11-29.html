@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-11-29 운영 아침 브리핑</title>
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#596579; --line:#dce3ec; --panel:#f6f8fb; --accent:#0f766e; --warn:#9a5b00; --danger:#b42318; }
+    body { margin:0; background:#edf1f6; color:var(--ink); font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif; line-height:1.65; }
+    main { max-width:820px; margin:32px auto; padding:38px; background:#fff; box-shadow:0 12px 38px rgba(28,42,62,.10); border-radius:16px; }
+    h1 { margin:0 0 4px; font-size:1.8rem; } h2 { margin-top:30px; font-size:1.1rem; border-bottom:1px solid var(--line); padding-bottom:8px; }
+    .meta, small { color:var(--muted); } .summary { background:#fff4e5; border-left:4px solid var(--warn); padding:14px 16px; border-radius:6px; }
+    .metric { margin:8px 0; padding:11px 14px; border:1px solid var(--line); background:var(--panel); border-radius:8px; } .warning { color:var(--warn); } .danger { color:var(--danger); }
+    li { margin:9px 0; } code { background:#f0f3f7; padding:1px 5px; border-radius:4px; font-size:.92em; } footer { margin-top:32px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>운영 아침 브리핑</h1>
+      <p class="meta">대상: 전민재 차장님 · 범위: 2026-11-28 06:30 ~ 2026-11-29 06:36 KST</p>
+      <p class="summary"><strong>결론:</strong> 공개 페이지 원격 검증이 두 차례 미확인 상태로 남아 있습니다. Hermes 설치본은 v0.23.4이고 공식 최신은 v0.23.5입니다. Cron과 Kanban 수치는 전일과 같습니다.</p>
+    </header>
+
+    <section aria-labelledby="handoff">
+      <h2 id="handoff">직전 06:30 이후 인수인계</h2>
+      <ul>
+        <li data-evidence-id="wiki-75ab65d834b61677dc02b7b44ef1b1e6"><strong>첫 원격 검증 실패:</strong> 11월 28일 12:48 KST, 공개 GitHub Pages 검증이 실패해 <code>remote_verified</code>에 도달하지 못했습니다. 재시도·진단·수리 없이 중단되었고 게시 완료로 처리되지 않았습니다.<br><small>근거: source_readback · 2026-11-28 12:48 KST · Wiki event <code>75ab65d834b61677dc02b7b44ef1b1e6</code></small></li>
+        <li data-evidence-id="wiki-783b726e95c489894bbb4bd27f3601c0"><strong>최신 상태:</strong> 11월 29일 03:48 KST, revision 30 검토 반영은 성공했으나 게시 재개가 <code>REMOTE_VERIFY_FAILED</code>로 종료했습니다. GitHub Pages 반영과 <code>remote_verified</code> 전환은 미확인으로 남았으며, 재시도·진단·수리는 수행되지 않았습니다.<br><small>근거: source_readback · 2026-11-29 03:48 KST · Wiki event <code>783b726e95c489894bbb4bd27f3601c0</code></small></li>
+        <li data-evidence-id="hermes-version-20261129t063103"><strong>Hermes 버전:</strong> 설치 <code>v0.23.4 (2026.9.24)</code>, 공식 최신 <code>v0.23.5</code>입니다. 업데이트가 필요하지만 이 브리핑에서 설치 변경은 수행하지 않았습니다.<br><small>근거: system_event · 2026-11-29 06:31 KST · 로컬 버전 조회 및 NousResearch 공식 GitHub Releases</small></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="metrics">
+      <h2 id="metrics">운영 수치</h2>
+      <p class="metric" data-evidence-id="cron-snapshot-20261129t063103"><strong>Cron</strong> — 총 17 · 정상 16 · 미기록 0 (없음) · 검증 대기 0 (없음) · <span class="danger">실패 1: Codex 주간 한도 주의·경고</span><br><small>근거: system_event · 2026-11-29 06:31 KST · 전 프로필의 활성·중지 Cron 상태를 재조회했습니다. <code>REMOTE_UNVERIFIED</code>는 없으며, 검증 대기는 실패에 합산하지 않았습니다.</small></p>
+      <p class="metric" data-evidence-id="kanban-snapshot-20261129t063103"><strong>Kanban</strong> — 진행 0 · 막힘 0<br><small>근거: system_event · 2026-11-29 06:31 KST · 보드 상태 재조회 (완료 백로그 158건은 관련성 기준상 제외)</small></p>
+    </section>
+
+    <section aria-labelledby="scope">
+      <h2 id="scope">관련성 판정</h2>
+      <p>기간 내 변경·사고와 현재 시스템 조회만 반영했습니다. 제목이 ‘지금 상태’ 또는 ‘현재 상태’인 절이 없어 전 프로필 HANDOFF 본문은 읽지 않았습니다. 변경 없는 완료·막힘 백로그와 외부 뉴스는 제외했으며, 기간 내 직접 사용자 결정 요청은 확인되지 않았습니다.</p>
+    </section>
+
+    <footer>생성: 2026-11-29 06:36 KST · 운영 인수인계 전용</footer>
+  </main>
+</body>
+</html>
