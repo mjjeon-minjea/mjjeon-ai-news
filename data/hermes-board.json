@@ -1,6 +1,17 @@
 {
   "items": [
     {
+      "canonical_url": "https://hermes-agent.nousresearch.com/docs/llms.txt",
+      "detail_url": "hermes/items/official-docs-llms.html",
+      "judgment": "공식 Docs의 실질적인 운영 참고 정보 보완으로 게시합니다. 지정된 후보 snapshot과 제공된 기존 게시 항목만 비교 입력으로 사용했고 전체 상태 파일은 다시 읽지 않았습니다. 공식 llms.txt와 NousResearch 공식 repository를 직접 조회했으며 리디렉션을 따르는 GET의 최종 URL https://hermes-agent.nousresearch.com/docs/llms.txt 및 https://github.com/NousResearch/hermes-agent 에서 각각 HTTP 200을 확인했습니다. llms.txt에 연결된 Updating & Uninstalling 본문에서 정식 릴리스 기반 stable 기본값, main 및 일회성 채널 선택, 이미 앞선 체크아웃과 명시적 stable 고정의 차이, Docker 이미지 교체와 이미지 관리 설치의 업데이트 거부, Gateway 런타임이 기록한 세션 DB의 이전 릴리스 사용 제한, 사전 상태 복원 및 1 GiB 초과 DB의 전체 백업 필요를 확인했습니다. 제공된 기존 게시 요약은 다중 프로필 Gateway 운영과 세션 저장소 복구 주의 중심이므로 이 업데이트·복원 의사결정 정보의 보완을 meaningful change로 판단합니다. 이전 원문과 행 단위 비교를 하지 않아 문서나 기능의 신설·변경 시점을 확정하지 않습니다. 저장소의 릴리스 링크 표시는 확인했지만 공식 Releases 본문과 현재 설치 버전은 확인하지 않았으므로 특정 버전의 출시·적용 또는 실제 마이그레이션 성공을 주장하지 않습니다. 보안·breaking·교차신호 조건은 escalation 검토 후보로만 취급하고 발생을 확정하지 않습니다.",
+      "published_at": "2026-11-28T18:41:42Z",
+      "source_grade": "official",
+      "source_kind": "docs",
+      "stable_id": "official-docs:llms",
+      "status": "active",
+      "title_ko": "Hermes 공식 문서: stable 업데이트·Docker 갱신 경로·세션 DB 롤백 경계"
+    },
+    {
       "canonical_url": "https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.5",
       "detail_url": "hermes/items/github-release-461234317.html",
       "judgment": "게시 적합. 제공된 후보 snapshot의 제목·태그·변경 내용이 공식 릴리스 원문과 일치하며, 릴리스·저장소·공식 문서 URL의 최종 HTTP 200을 확인했다. 신규 안정 릴리스와 운영 변경이 있어 meaningful change 및 공식 대표 항목 자격을 인정한다. 원문에 보안 취약점이나 breaking 변경이 명시되지는 않았으며, 이후 보안·breaking·교차신호 조건이 확인되면 escalation 후보로만 표시한다. 원문 Release Date는 2026-11-27이고 게시시각은 후보의 2026-11-28T03:20:13Z를 보존한다.",
@@ -21,17 +32,6 @@
       "stable_id": "github-release:456412256",
       "status": "active",
       "title_ko": "Hermes Agent v0.23.4 안정판 공개…229개 PR 통합, 설치 방식별 업데이트 경로 구분"
-    },
-    {
-      "canonical_url": "https://hermes-agent.nousresearch.com/docs/llms.txt",
-      "detail_url": "hermes/items/official-docs-llms.html",
-      "judgment": "공식 Docs의 실질적인 운영 참고 정보 보완으로 게시합니다. 공식 llms.txt와 NousResearch 공식 repository를 직접 조회했고 리디렉션을 따르는 GET의 최종 URL https://hermes-agent.nousresearch.com/docs/llms.txt 및 https://github.com/NousResearch/hermes-agent 에서 각각 HTTP 200을 확인했습니다. llms.txt에 연결된 Running Many Gateways at Once 본문에서 설정 미지정 시의 다중화 사전 점검, 명시적 true의 차이, false 폐기 안내, 임시 standalone 호환 수단, 프로필 parking과 이후 cron 실행 제외, 이미 실행된 cron의 비종료 및 기본 프로필·--all의 호스트 전체 범위를 확인했습니다. 제공된 기존 게시 요약은 세션 DB 복구와 WAL 보존을 중심으로 하므로 이 운영 판단 정보의 보완을 meaningful change로 판단합니다. 이전 원문과 행 단위 비교를 하지 않았으므로 해당 문서나 기능의 신설·도입 시점을 확정하지 않습니다. repository의 릴리스 링크 표시는 확인했지만 공식 Releases 본문과 실제 설치 버전은 이번 검토에서 확인하지 않았으며 신규 출시나 버전별 적용을 주장하지 않습니다. 보안·breaking·교차신호 조건은 escalation 검토 후보로만 취급하고 발생을 확정하지 않습니다. 지정 후보 snapshot과 제공된 기존 게시 항목만 비교 입력으로 사용했습니다.",
-      "published_at": "2026-11-22T18:38:32Z",
-      "source_grade": "official",
-      "source_kind": "docs",
-      "stable_id": "official-docs:llms",
-      "status": "active",
-      "title_ko": "Hermes 공식 문서: 다중 프로필 Gateway의 기본 다중화·정지 범위 확인"
     },
     {
       "canonical_url": "https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.3",
