@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-11-30 운영 아침 브리핑</title>
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#5d6b82; --line:#dfe6ef; --paper:#ffffff; --bg:#f4f7fb; --accent:#155eef; --warn:#a15c00; --danger:#b42318; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { max-width:920px; margin:0 auto; padding:40px 20px 64px; }
+    header, section { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:28px; margin:0 0 18px; }
+    header { border-top:5px solid var(--accent); }
+    h1 { font-size:clamp(1.65rem,4vw,2.2rem); line-height:1.25; margin:0 0 8px; }
+    h2 { font-size:1.08rem; margin:0 0 14px; }
+    h3 { font-size:1rem; margin:0 0 6px; }
+    p { margin:0 0 12px; }
+    p:last-child { margin-bottom:0; }
+    .eyebrow, .meta { color:var(--muted); font-size:.9rem; }
+    .result { font-size:1.1rem; font-weight:650; }
+    .metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; }
+    .metric { border:1px solid var(--line); border-radius:12px; padding:16px; }
+    .metric b { display:block; font-size:1.25rem; }
+    .metric span { color:var(--muted); font-size:.9rem; }
+    .incident { border-left:4px solid var(--danger); padding-left:16px; margin:16px 0; }
+    .notice { border-left:4px solid var(--warn); padding-left:16px; margin:16px 0 0; }
+    ul { margin:0; padding-left:20px; }
+    li + li { margin-top:6px; }
+    code { background:#f1f4f8; border-radius:4px; padding:1px 4px; font-size:.92em; }
+    footer { color:var(--muted); font-size:.86rem; padding:0 6px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">운영 인수인계 · 2026-11-29 06:30 ~ 2026-11-30 06:36 KST</p>
+      <h1>2026-11-30 운영 아침 브리핑</h1>
+      <p class="result">결론: 전날 MJJEON AI NEWS 공개 반영 검증이 두 차례 중단됐다는 기간 내 source-readback 기록이 있습니다. 두 기록 모두 원인 분석·수정·재시도 없이 멈췄고, 공개 반영 수락은 확인되지 않았습니다.</p>
+      <p class="meta">생성 기준: 2026-11-30T06:36:41+09:00 · 운영 인수인계 범위만 포함</p>
+    </header>
+
+    <section>
+      <h2>현재 운영 숫자</h2>
+      <div class="metrics">
+        <div class="metric"><b>18</b><span>Cron 전체</span></div>
+        <div class="metric"><b>17</b><span>Cron 정상</span></div>
+        <div class="metric"><b>0</b><span>Cron 검증 대기</span></div>
+        <div class="metric"><b>0 / 0</b><span>Kanban 진행 / 막힘</span></div>
+      </div>
+      <p class="notice"><strong>Cron:</strong> 총 18 · 정상 17 · 미기록 0 · 검증 대기 0 · 실패 1: <code>default/Codex 주간 한도 주의·경고</code>. <code>REMOTE_UNVERIFIED</code>는 검증 대기로만 분류했으며, 이번 조회에는 해당 항목이 없습니다.</p>
+      <p><strong>Kanban:</strong> 진행 0 · 막힘 0. 기본 보드의 카드 변경 시각을 제한하는 읽기 전용 질의가 없어, 과거 카드나 완료 백로그는 인수인계 항목으로 쓰지 않았습니다.</p>
+    </section>
+
+    <section>
+      <h2>기간 내 확인된 인수인계</h2>
+      <article class="incident">
+        <h3>10:48:56 KST · Revision 31 원격 검증 중단</h3>
+        <p>provenance: source_readback · Neoguri의 AI NEWS 게시 기록은 검토 적용과 공식 소스 HTTP 성공 뒤 <code>REMOTE_VERIFY_FAILED</code>로 재개가 종료됐고, <code>remote_verified</code>에 이르지 못했다고 보고합니다. 재시도·진단·수정은 하지 않고 중단됐습니다.</p>
+        <p class="meta">증거: Wiki work-result <code>bdb2a79bc8bfca56a74073dc64cfe2f2</code> · 기록 시각 2026-11-29T10:48:56.841379+09:00</p>
+      </article>
+      <article class="incident">
+        <h3>23:48:39 KST · Revision 32 원격 검증 중단</h3>
+        <p>provenance: source_readback · 별도 Revision 32 검토 적용 뒤에도 재개가 <code>REMOTE_VERIFY_FAILED</code>로 종료됐다고 보고합니다. 이 기록은 Revision 31과 같은 원인이라고 단정하지 않으며, 원격 수락·공개 반영은 확인되지 않았습니다.</p>
+        <p class="meta">증거: Wiki work-result <code>86fdf9ee11576b5a03539c55b1952bcf</code> · 기록 시각 2026-11-29T23:48:39.768384+09:00</p>
+      </article>
+      <p class="meta">두 Wiki 기록은 원본 수령 식별성과 출력 체크섬만 확인된 source-readback입니다. 원격 대상·원인·수정 결과는 이 브리핑에서 별도 재검증하지 않았습니다.</p>
+    </section>
+
+    <section>
+      <h2>Hermes 버전</h2>
+      <p><strong>설치:</strong> <code>v0.23.4 (2026.9.24)</code> · <strong>공식 최신:</strong> <code>v0.23.5</code> · <strong>업데이트 필요:</strong> 예.</p>
+      <p class="meta">설치 출처: 로컬 <code>hermes --version</code>. 최신 출처: NousResearch 공식 GitHub Releases latest API (v0.23.5, 2026-11-28 공개).</p>
+    </section>
+
+    <section>
+      <h2>관련성·출처 처리</h2>
+      <ul>
+        <li>전 profile HANDOFF는 제목이 정확히 ‘지금 상태’ 또는 ‘현재 상태’인 절만 대상으로 확인했습니다. 일치 절이 없어 전체 HANDOFF와 과거 이력은 읽지 않았습니다.</li>
+        <li>기간 내 변경된 canonical MEMORY와 conversation 파일은 없었습니다. 새 direct-user 결정 요청도 확인되지 않았습니다.</li>
+        <li>Wiki의 기간 내 생성 work-result 6건 중 lifecycle·silent·이전 브리핑 재서술은 제외하고, 시간·출처가 있는 위 두 운영 중단 기록만 반영했습니다.</li>
+        <li>운영 범위 밖 외부 뉴스는 제외했습니다. 공식 릴리스는 필수 버전 대조에만 사용했습니다.</li>
+      </ul>
+    </section>
+
+    <footer>검증: daily-briefing-relevance-gate fixtures 8건 PASS · 스냅샷 검증 및 원자적 색인 갱신은 별도 실행 결과로 확인.</footer>
+  </main>
+</body>
+</html>
