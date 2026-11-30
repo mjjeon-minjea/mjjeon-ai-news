@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-12-01 운영 아침 브리핑</title>
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#5d6b82; --line:#dfe6ef; --paper:#fff; --bg:#f4f7fb; --accent:#155eef; --warn:#a15c00; --danger:#b42318; --ok:#057a55; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { max-width:920px; margin:0 auto; padding:40px 20px 64px; }
+    header,section { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:28px; margin:0 0 18px; }
+    header { border-top:5px solid var(--accent); }
+    h1 { font-size:clamp(1.65rem,4vw,2.2rem); line-height:1.25; margin:0 0 8px; }
+    h2 { font-size:1.08rem; margin:0 0 14px; }
+    h3 { font-size:1rem; margin:0 0 6px; }
+    p { margin:0 0 12px; } p:last-child { margin-bottom:0; }
+    .eyebrow,.meta { color:var(--muted); font-size:.9rem; }
+    .result { font-size:1.1rem; font-weight:650; }
+    .metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+    .metric { border:1px solid var(--line); border-radius:12px; padding:16px; }
+    .metric b { display:block; font-size:1.25rem; } .metric span { color:var(--muted); font-size:.9rem; }
+    .incident { border-left:4px solid var(--danger); padding-left:16px; margin:16px 0; }
+    .change { border-left:4px solid var(--ok); padding-left:16px; margin:16px 0; }
+    .notice { border-left:4px solid var(--warn); padding-left:16px; margin:16px 0 0; }
+    ul { margin:0; padding-left:20px; } li + li { margin-top:6px; }
+    code { background:#f1f4f8; border-radius:4px; padding:1px 4px; font-size:.92em; }
+    footer { color:var(--muted); font-size:.86rem; padding:0 6px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">운영 인수인계 · 2026-11-30 06:30 ~ 2026-12-01 06:41 KST</p>
+      <h1>2026-12-01 운영 아침 브리핑</h1>
+      <p class="result">결론: Hermes는 공식 최신 v0.23.5와 일치합니다. 전날 설치기록 정합화와 승인된 복구점 정리가 완료됐다는 source-readback이 있으며, AI NEWS의 18:30 X 원고 연결 오류는 19·20시 검증 중단으로 이어졌습니다. 현재 Cron의 해당 두 작업은 모두 정상 상태입니다.</p>
+      <p class="meta">생성 기준: 2026-12-01T06:41:27+09:00 · 운영 인수인계 범위만 포함</p>
+    </header>
+
+    <section>
+      <h2>현재 운영 숫자</h2>
+      <div class="metrics">
+        <div class="metric"><b>17</b><span>Cron 전체</span></div>
+        <div class="metric"><b>16</b><span>Cron 정상</span></div>
+        <div class="metric"><b>0</b><span>Cron 검증 대기</span></div>
+        <div class="metric"><b>0 / 0</b><span>Kanban 진행 / 막힘</span></div>
+      </div>
+      <p class="notice"><strong>Cron:</strong> 총 17 · 정상 16 · 미기록 0 · 검증 대기 0 · 실패 1: <code>default/Codex 주간 한도 주의·경고</code>. 검증 대기는 실패로 계산하지 않았으며, 이번 상태에는 해당 항목이 없습니다.</p>
+      <p><strong>Kanban:</strong> 진행 0 · 막힘 0. 읽기 전용 CLI에 시각 제한 카드·이벤트 질의가 없어, 완료·과거 백로그는 인수인계 항목으로 합성하지 않았습니다.</p>
+    </section>
+
+    <section>
+      <h2>기간 내 확인된 인수인계</h2>
+      <article class="change">
+        <h3>09:55~09:59 KST · Hermes v0.23.5 정합화 및 복구점 정리</h3>
+        <p>source-readback은 공개 설치기록을 v0.23.5로 맞춘 뒤 수동 감지 1회가 종료 코드 0이었고, 공개 화면의 버전·릴리스일·설치시각이 일치했다고 보고합니다. 같은 기록은 승인된 <code>pre-v0233</code> 복구점 9개만 정리해 디스크 사용률이 64%에서 60%로 낮아지고 가용 공간이 4.95 GB 늘었다고 적습니다. 설정 변경이나 재시작은 없었다고 보고됐습니다.</p>
+        <p>이어진 종결 기록은 Kanban 스모크 카드 완료와 Discord 최종 9/9을 보고합니다. 이는 원문 수령·기록 기반의 source-readback이며, 이 브리핑에서 별도 재실행은 하지 않았습니다.</p>
+        <p class="meta">증거: Wiki turn <code>3085f67ddd3edc468e1574b6067305c2</code> (2026-11-30T09:55:17.339857+09:00), <code>395922217abd5ac62b85fcb21e89c242</code> (09:59:33.691195+09:00) · provenance: source_readback</p>
+      </article>
+      <article class="incident">
+        <h3>18:30~20:01 KST · AI NEWS X 원고 연결 오류와 검증 중단</h3>
+        <p>18:30 X 원고 붙이기가 연결 오류로 실패했고, 19시·20시 뉴스 갱신은 해당 원고 파일이 GitHub에는 있으나 서버에는 없어 게시 검증에서 멈췄다는 source-readback이 있습니다. 두 기록은 공개 홈페이지와 기사 목록은 정상이며, 강제 재실행·설정 변경 없이 다음 예약을 유지했다고 보고합니다.</p>
+        <p>20:30 X 붙이기와 이후 시간별 수집 출력은 무출력이었고, 공개 반영 결과를 그 출력만으로 확인할 수는 없습니다. 다만 06:41 KST 현재 두 Cron 작업의 마지막 상태는 모두 정상입니다.</p>
+        <p class="meta">증거: Wiki turn <code>a9890cac02419961820e5beec1938956</code> (18:31:14.634129 KST), <code>07473b6ef6e7f1cf5a55fe463eb06c2f</code> (19:01:48.738619 KST), <code>6a2f5af5757dcd2f532af79a510c6903</code> (20:01:44.526071 KST) · provenance: source_readback</p>
+      </article>
+      <p class="meta">새로운 차장님 직접 결정 요청은 이 기간 증거에서 확인되지 않았습니다.</p>
+    </section>
+
+    <section>
+      <h2>Hermes 버전</h2>
+      <p><strong>설치:</strong> <code>v0.23.5 (2026.9.24)</code> · <strong>공식 최신:</strong> <code>v0.23.5</code> · <strong>업데이트 필요:</strong> 아니오.</p>
+      <p class="meta">설치 출처: 로컬 <code>hermes --version</code> (2026-12-01T06:41:27+09:00). 최신 출처: NousResearch 공식 GitHub Releases latest API — stable <code>v0.23.5</code>, 2026-11-28 공개.</p>
+    </section>
+
+    <section>
+      <h2>관련성·출처 처리</h2>
+      <ul>
+        <li>전 profile HANDOFF는 제목이 정확히 ‘지금 상태’ 또는 ‘현재 상태’인 절만 조회했습니다. 일치 절이 없어 전체 HANDOFF와 과거 이력은 읽지 않았습니다.</li>
+        <li>모든 canonical MEMORY의 수정시각은 이번 창보다 이전이었습니다. 타 profile conversation 본문은 profile isolation으로 표적 조회가 차단되어 그 출처는 fail closed 처리했습니다. 현재 profile의 기간 내 점검 지시는 버전 확인뿐이었고 결정 요청은 아니었습니다.</li>
+        <li>Wiki는 KST 창에 대응하는 UTC manifest 구간만 조회했습니다. 이전 브리핑 재서술, session finalize, 무응답 출력, 제안 전용 기록은 제외했습니다.</li>
+        <li>외부 뉴스는 제외했습니다. 공식 Hermes 릴리스는 필수 버전 대조에만 사용했습니다.</li>
+      </ul>
+    </section>
+
+    <footer>검증: daily-briefing-relevance-gate fixtures 8건 PASS · HTML 및 snapshot secret marker 0건 · snapshot 검증과 원자적 색인 갱신은 별도 실행 결과로 확인.</footer>
+  </main>
+</body>
+</html>
