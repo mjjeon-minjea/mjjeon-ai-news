@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-12-02 운영 아침 브리핑</title>
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#5d6b82; --line:#dfe6ef; --paper:#fff; --bg:#f4f7fb; --accent:#155eef; --warn:#a15c00; --danger:#b42318; --ok:#057a55; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { max-width:920px; margin:0 auto; padding:40px 20px 64px; }
+    header,section { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:28px; margin:0 0 18px; }
+    header { border-top:5px solid var(--accent); }
+    h1 { font-size:clamp(1.65rem,4vw,2.2rem); line-height:1.25; margin:0 0 8px; }
+    h2 { font-size:1.08rem; margin:0 0 14px; }
+    h3 { font-size:1rem; margin:0 0 6px; }
+    p { margin:0 0 12px; } p:last-child { margin-bottom:0; }
+    .eyebrow,.meta { color:var(--muted); font-size:.9rem; }
+    .result { font-size:1.1rem; font-weight:650; }
+    .metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:12px; }
+    .metric { border:1px solid var(--line); border-radius:12px; padding:16px; }
+    .metric b { display:block; font-size:1.25rem; } .metric span { color:var(--muted); font-size:.9rem; }
+    .incident { border-left:4px solid var(--danger); padding-left:16px; margin:16px 0; }
+    .notice { border-left:4px solid var(--warn); padding-left:16px; margin:16px 0 0; }
+    .change { border-left:4px solid var(--ok); padding-left:16px; margin:16px 0; }
+    ul { margin:0; padding-left:20px; } li + li { margin-top:6px; }
+    code { background:#f1f4f8; border-radius:4px; padding:1px 4px; font-size:.92em; }
+    footer { color:var(--muted); font-size:.86rem; padding:0 6px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">운영 인수인계 · 2026-12-01 06:30 ~ 2026-12-02 06:37 KST</p>
+      <h1>2026-12-02 운영 아침 브리핑</h1>
+      <p class="result">결론: 23:02 KST <code>qms-staging-watch</code> 스크립트 오류는 이후 복구됐습니다. 현재 Cron에는 과거 오류 상태 1건이 남아 있으나 검증 대기는 없고, Kanban 진행·막힘도 없습니다. Hermes 설치본은 공식 안정 최신과 일치합니다.</p>
+      <p class="meta">생성 기준: 2026-12-02T06:37:28+09:00 · 뉴스·과거 백로그는 제외</p>
+    </header>
+
+    <section>
+      <h2>현재 운영 숫자</h2>
+      <div class="metrics">
+        <div class="metric"><b>17</b><span>Cron 전체</span></div>
+        <div class="metric"><b>16</b><span>Cron 정상</span></div>
+        <div class="metric"><b>0</b><span>Cron 검증 대기</span></div>
+        <div class="metric"><b>1</b><span>Cron 실패</span></div>
+        <div class="metric"><b>0 / 0</b><span>Kanban 진행 / 막힘</span></div>
+      </div>
+      <p class="notice"><strong>Cron:</strong> 총 17 · 정상 16 · 미기록 0 · 검증 대기 0 · 실패 1: <code>default/Codex 주간 한도 주의·경고</code>. 검증 대기는 실패에 포함하지 않았습니다.</p>
+      <p><strong>Kanban:</strong> 진행 0 · 막힘 0 (완료 159). 읽기 전용 통계에 기간별 카드·이벤트 질의가 없어, 완료 및 과거 백로그는 인수인계 항목으로 합성하지 않았습니다.</p>
+    </section>
+
+    <section>
+      <h2>기간 내 확인된 인수인계</h2>
+      <article class="incident">
+        <h3>23:02 KST · <code>qms-staging-watch</code> 스크립트 오류, 이후 복구</h3>
+        <p>예림 공식 인계의 23:30 KST 현황 요약은 <code>qms-staging-watch</code>를 실패한 예약으로 기록했습니다. 현재 읽기 전용 Cron 상태는 23:02:22 KST의 스크립트 종료 코드 1을 마지막 실패로 보이며, 06:16 KST 실행은 <code>ok</code>이고 “recovered since”로 표시됩니다.</p>
+        <p>오류 원인은 이 인계·상태 조회에 기록되지 않았습니다. 이 브리핑에서는 재실행이나 출력 원문 검사를 하지 않았습니다.</p>
+        <p class="meta">증거: default 공식 HANDOFF ‘지금 상태’ 요약 (2026-12-01 23:30 KST) 및 현재 Cron readback · provenance: source_readback · incident_at: 2026-12-01T23:02:22.645308+09:00</p>
+      </article>
+      <p class="meta">기간 내 차장님 직접 결정 요청은 확인되지 않았습니다.</p>
+    </section>
+
+    <section>
+      <h2>Hermes 버전</h2>
+      <p><strong>설치:</strong> <code>v0.23.5 (2026.9.24)</code> · <strong>공식 최신:</strong> <code>v0.23.5</code> · <strong>업데이트 필요:</strong> 아니오.</p>
+      <p class="meta">설치 출처: 로컬 <code>hermes --version</code> (2026-12-02T06:37:28+09:00). 최신 출처: NousResearch 공식 GitHub Releases latest 페이지 — stable <code>v0.23.5</code>, 2026-11-28T03:20:10Z 공개.</p>
+    </section>
+
+    <section>
+      <h2>관련성·출처 처리</h2>
+      <ul>
+        <li>비-default profile HANDOFF는 제목이 정확히 ‘지금 상태’ 또는 ‘현재 상태’인 절만 대상으로 했고, 일치 절이 없어 전체 인계·과거 이력을 읽지 않았습니다.</li>
+        <li>default HANDOFF는 예외 규칙에 따라 이번 기간의 공식 23:30 KST 상태 요약만 확인했습니다. default 대화와 원문·저장소는 열지 않았습니다.</li>
+        <li>기간 내 non-default Wiki 후보는 lifecycle 또는 no-material 표식뿐이었고, 새 raw turn 1건은 curated 결과가 없어 모두 제외했습니다. 기간 한정 MEMORY 조회도 날짜가 확인되는 항목을 찾지 못해 fail closed 처리했습니다.</li>
+        <li>외부 뉴스는 제외했습니다. 공식 Hermes 릴리스는 필수 버전 대조에만 사용했습니다.</li>
+      </ul>
+    </section>
+
+    <footer>검증: daily-briefing-relevance-gate fixtures 8건 PASS · 새 인수인계 항목은 기간 내 시각과 source_readback 출처를 보존.</footer>
+  </main>
+</body>
+</html>
