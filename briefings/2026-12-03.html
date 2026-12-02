@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>전민재 차장님 운영 아침 브리핑 · 2026-12-03</title>
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#596579; --line:#dbe2ea; --bg:#f5f7fb; --card:#fff; --good:#126b4e; --warn:#a95a00; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { max-width:920px; margin:0 auto; padding:40px 20px 64px; }
+    header, section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px; margin:0 0 16px; }
+    h1 { margin:0 0 6px; font-size:clamp(24px,4vw,34px); line-height:1.25; }
+    h2 { margin:0 0 14px; font-size:20px; }
+    p { margin:8px 0; }
+    .muted { color:var(--muted); }
+    .lead { font-size:17px; font-weight:700; }
+    .metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-top:14px; }
+    .metric { padding:14px; border:1px solid var(--line); border-radius:10px; }
+    .metric b { display:block; margin-bottom:3px; font-size:13px; color:var(--muted); }
+    .metric strong { font-size:24px; }
+    .good { color:var(--good); }
+    .warn { color:var(--warn); }
+    ul { margin:8px 0; padding-left:22px; }
+    li { margin:7px 0; }
+    code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.9em; overflow-wrap:anywhere; }
+    .source { font-size:13px; color:var(--muted); border-top:1px solid var(--line); padding-top:12px; margin-top:16px; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>운영 아침 브리핑</h1>
+    <p class="muted">전민재 차장님 · <time datetime="2026-12-03T06:30:00+09:00">2026.12.03 06:30 KST</time></p>
+    <p class="muted">인수인계 기준: <time datetime="2026-12-02T06:30:00+09:00">12.02 06:30</time> 이후 ~ <time datetime="2026-12-03T06:30:00+09:00">12.03 06:30</time> KST</p>
+    <p class="lead">결론: 현재 확인된 운영 막힘은 없고, Hermes 공식 안정판 <code>v0.23.6</code>이 나와 설치판보다 한 단계 최신입니다.</p>
+  </header>
+
+  <section aria-labelledby="handoff-title">
+    <h2 id="handoff-title">인수인계</h2>
+    <ul>
+      <li><strong>예림 공식 인계</strong> — <time datetime="2026-12-02T23:30:00+09:00">12.02 23:30 KST</time> 갱신본에서 당일 Kanban 완료 항목은 예림·다른 담당 모두 없음으로 기록됐습니다. <span class="muted">[source_readback]</span></li>
+      <li><strong>미확인 범위</strong> — 다른 profile의 현재 상태 표제 절 및 대화 원문은 이번 기준기간에 확인 가능한 근거가 없어 과거 이력으로 보완하지 않았습니다.</li>
+      <li><strong>결정 요청</strong> — 기준기간의 직접 사용자 결정 요청은 확인되지 않았습니다.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="cron-title">
+    <h2 id="cron-title">Cron 현황</h2>
+    <p><strong>Cron: 총 17 · 정상 16 · 미기록 0 · 검증 대기 0 · 실패 1</strong></p>
+    <p>검증 대기 이름: 없음</p>
+    <p>실패 이름: <code>default/Codex 주간 한도 주의·경고</code></p>
+    <p class="muted">완료 상태 Cron 1건은 집계에서 제외했습니다. 실패 1건은 현재 paused 상태의 마지막 오류 기록이며, 기준기간의 신규 장애로 판단하지 않았습니다.</p>
+  </section>
+
+  <section aria-labelledby="kanban-title">
+    <h2 id="kanban-title">Kanban 현황</h2>
+    <p><strong>진행 0 · 막힘 0</strong></p>
+    <p class="muted">기준 보드의 실행 중 및 blocked 상태를 확인했습니다.</p>
+  </section>
+
+  <section aria-labelledby="hermes-title">
+    <h2 id="hermes-title">Hermes 버전</h2>
+    <div class="metrics">
+      <div class="metric"><b>설치</b><strong>v0.23.5</strong><br><span class="muted">빌드 2026.9.24</span></div>
+      <div class="metric"><b>공식 최신 안정판</b><strong>v0.23.6</strong><br><span class="muted">공개 12.02 14:35:59 KST</span></div>
+      <div class="metric"><b>업데이트 필요</b><strong class="warn">예</strong><br><span class="muted">변경은 수행하지 않음</span></div>
+    </div>
+    <p class="source">설치판 출처: <code>hermes --version</code>. 최신판 출처: NousResearch 공식 GitHub stable release API. <span class="muted">[source_readback · 2026-12-02T14:35:59+09:00]</span></p>
+  </section>
+
+  <section aria-labelledby="evidence-title">
+    <h2 id="evidence-title">근거 및 범위</h2>
+    <ul>
+      <li><code>handoff-default-current-20261202T2330</code> · source_readback · 2026-12-02 23:30 KST</li>
+      <li><code>cron-active-asof-20261203T0630</code> · system_event · 2026-12-03 06:30 KST</li>
+      <li><code>kanban-default-asof-20261203T0630</code> · source_readback · 2026-12-03 06:30 KST</li>
+      <li><code>hermes-release-v0.23.6</code> · source_readback · 2026-12-02 14:35:59 KST</li>
+    </ul>
+    <p class="source">관련성 규칙: 위 기준기간 내의 확인된 운영 근거만 포함했습니다. 뉴스·과거 완료/보류 항목·비활성 작업의 과거 오류는 포함하지 않았습니다. Discord 전송 및 사이트 배포는 수행하지 않았습니다.</p>
+  </section>
+</main>
+</body>
+</html>
