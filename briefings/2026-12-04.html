@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>전민재 차장님 운영 아침 브리핑 · 2026-12-04</title>
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#596579; --line:#dbe2ea; --bg:#f5f7fb; --card:#fff; --good:#126b4e; --warn:#a95a00; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { max-width:920px; margin:0 auto; padding:40px 20px 64px; }
+    header, section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px; margin:0 0 16px; }
+    h1 { margin:0 0 6px; font-size:clamp(24px,4vw,34px); line-height:1.25; }
+    h2 { margin:0 0 14px; font-size:20px; }
+    p { margin:8px 0; }
+    .muted { color:var(--muted); }
+    .lead { font-size:17px; font-weight:700; }
+    .metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-top:14px; }
+    .metric { padding:14px; border:1px solid var(--line); border-radius:10px; }
+    .metric b { display:block; margin-bottom:3px; font-size:13px; color:var(--muted); }
+    .metric strong { font-size:24px; }
+    .good { color:var(--good); }
+    .warn { color:var(--warn); }
+    ul { margin:8px 0; padding-left:22px; }
+    li { margin:7px 0; }
+    code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.9em; overflow-wrap:anywhere; }
+    .source { font-size:13px; color:var(--muted); border-top:1px solid var(--line); padding-top:12px; margin-top:16px; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>운영 아침 브리핑</h1>
+    <p class="muted">전민재 차장님 · <time datetime="2026-12-04T06:30:00+09:00">2026.12.04 06:30 KST</time></p>
+    <p class="muted">인수인계 기준: <time datetime="2026-12-03T06:30:00+09:00">12.03 06:30</time> 이후 ~ <time datetime="2026-12-04T06:30:00+09:00">12.04 06:30</time> KST</p>
+    <p class="lead">결론: 새 운영사고는 확인되지 않았습니다. QMS 보정안은 실행 전 검토 완료 단계이며, Hermes 공식 안정판은 설치판보다 한 단계 최신입니다.</p>
+  </header>
+
+  <section aria-labelledby="handoff-title">
+    <h2 id="handoff-title">인수인계</h2>
+    <ul>
+      <li><strong>QMS 보정 검토</strong> — <time datetime="2026-12-04T01:27:55+09:00">12.04 01:27 KST</time> 최종 검토는 제안의 dispatch 준비 상태를 기록했으나, SQL 실행은 결정권자의 별도 실행 지시 전까지 보류입니다. 실행·DB 변경·화면 검증은 확인되지 않았습니다. <span class="muted">[source_readback]</span></li>
+      <li><strong>예림 공식 인계</strong> — <time datetime="2026-12-03T23:30:00+09:00">12.03 23:30 KST</time> 요약은 예림 및 다른 담당의 Kanban 완료 없음, 실패한 예약 없음으로 기록했습니다. <span class="muted">[source_readback]</span></li>
+      <li><strong>결정 요청</strong> — 기준기간 내 직접 사용자 결정 요청은 확인되지 않았습니다. 위 QMS 항목은 실행 지시를 대기하는 검토 상태이며, 결정 요청으로 분류하지 않았습니다.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="cron-title">
+    <h2 id="cron-title">Cron 현황</h2>
+    <p><strong>Cron: 총 11 · 정상 10 · 미기록 0 · 검증 대기 0 (이름: 없음) · 실패 1 (이름: Codex 주간 한도 주의·경고)</strong></p>
+    <p class="muted">default 프로필의 completed 1건은 집계에서 제외했습니다. 실패 1건은 paused 상태의 11.10 마지막 오류이며, 기준기간의 신규 장애로 확인되지 않았습니다. 검증 대기는 실패로 집계하지 않았습니다.</p>
+  </section>
+
+  <section aria-labelledby="kanban-title">
+    <h2 id="kanban-title">Kanban 현황</h2>
+    <p><strong>Kanban: 진행 0 · 막힘 0</strong></p>
+    <p class="muted">현재 보드는 done 159건만 반환했으며, 실행 중·blocked 상태는 없습니다.</p>
+  </section>
+
+  <section aria-labelledby="hermes-title">
+    <h2 id="hermes-title">Hermes 버전</h2>
+    <div class="metrics">
+      <div class="metric"><b>설치</b><strong>v0.23.5</strong><br><span class="muted">빌드 2026.9.24</span></div>
+      <div class="metric"><b>공식 최신 안정판</b><strong>v0.23.6</strong><br><span class="muted">공개 12.02 14:35:59 KST</span></div>
+      <div class="metric"><b>업데이트 필요</b><strong class="warn">예</strong><br><span class="muted">변경은 수행하지 않음</span></div>
+    </div>
+    <p class="source">설치판 출처: <code>hermes --version</code>. 최신판 출처: NousResearch 공식 GitHub stable release API. <span class="muted">[source_readback · 2026-12-04 06:30 KST]</span></p>
+  </section>
+
+  <section aria-labelledby="evidence-title">
+    <h2 id="evidence-title">근거 및 범위</h2>
+    <ul>
+      <li><code>wiki-default-qms-review-f334e326329f58f6259a3042ff302202</code> · source_readback · 2026-12-04 01:27:55 KST</li>
+      <li><code>handoff-default-current-20261203T2330</code> · source_readback · 2026-12-03 23:30 KST</li>
+      <li><code>cron-default-asof-20261204T0630</code> · system_event · 2026-12-04 06:30 KST</li>
+      <li><code>kanban-default-asof-20261204T0630</code> · source_readback · 2026-12-04 06:30 KST</li>
+      <li><code>hermes-installed-v0.23.5-and-release-v0.23.6</code> · source_readback · 2026-12-04 06:30 KST</li>
+    </ul>
+    <p class="source">관련성 검증 fixture 8건은 통과했습니다. 다른 profile의 인계는 ‘지금 상태’ 또는 ‘현재 상태’ 절만 확인했으며, 해당 절이 없는 인계의 과거 이력은 열지 않았습니다. MEMORY·conversation은 기준기간 변경 파일이 없어 포함하지 않았고, 외부 뉴스는 운영 인수인계 범위에서 제외했습니다. Discord 전송·사이트 배포·index.html 변경은 수행하지 않았습니다.</p>
+  </section>
+</main>
+</body>
+</html>
