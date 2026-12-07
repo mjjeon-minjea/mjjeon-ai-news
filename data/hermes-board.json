@@ -3,13 +3,13 @@
     {
       "canonical_url": "https://hermes-agent.nousresearch.com/docs/llms.txt",
       "detail_url": "hermes/items/official-docs-llms.html",
-      "judgment": "공식 Docs의 실질적인 운영 참고 정보 보완으로 게시합니다. 지정 후보 snapshot과 제공된 기존 게시 항목만 후보 비교 입력으로 사용했고 전체 상태 파일은 다시 읽지 않았습니다. 지정된 read-only GET으로 redirect 뒤 최종 URL https://hermes-agent.nousresearch.com/docs/llms.txt 및 https://github.com/NousResearch/hermes-agent 에서 각각 HTTP 200을 확인했습니다. web_extract로 공식 llms.txt를 직접 조회하고 연결된 https://hermes-agent.nousresearch.com/docs/user-guide/session-storage-recovery 본문을 직접 읽었습니다. 기존 게시 요약에는 오래된 WAL 보유 시 쓰기 보호 거부, WAL·SHM 삭제 금지, 전체 관련 프로세스 종료와 보유자 확인, 정리 명령의 보호 검사 및 Gateway 경유 prune 예외가 없어 meaningful change로 판단합니다. 과거 llms.txt 원문과 행 단위 비교는 하지 않아 해당 문서의 최초 추가·변경 시점은 확정하지 않습니다. published_at은 후보 Last-Modified이고 기능 출시일이 아니며 collected_at은 후보 탐지 시각입니다. content_hash는 지정된 후보 식별값을 그대로 유지합니다. 공식 Releases 본문·repository 개별 변경·현재 설치 버전은 확인하지 않았으므로 특정 릴리스 적용, 실제 장애·손실·복구 또는 업데이트 성공을 주장하지 않습니다. 추가 child·delegate_task·deep research와 운영 변경·복구 시험은 실행하지 않았습니다. 보안·breaking·교차신호는 escalation 검토 후보일 뿐 확정하지 않습니다.",
-      "published_at": "2026-12-05T04:36:01Z",
+      "judgment": "공식 Docs의 실질적인 운영 참고 정보 보완으로 게시합니다. 지정 후보 snapshot과 제공된 기존 게시 항목만 후보 비교 입력으로 사용했으며 전체 상태 파일은 다시 읽지 않았습니다. 지정된 read-only GET으로 redirect 뒤 최종 URL https://hermes-agent.nousresearch.com/docs/llms.txt 및 https://github.com/NousResearch/hermes-agent 에서 각각 HTTP 200을 확인했습니다. web_extract로 공식 llms.txt를 직접 읽고, 연결된 Updating 문서의 Gateway-owned session runtime 전환·구버전 롤백 절 및 https://hermes-agent.nousresearch.com/docs/developer-guide/gateway-local-sessions 의 대기 입력 복구·unknown 처리 본문을 직접 확인했습니다. Updating 조회 결과의 최종 문서 URL은 https://hermesagent.com/docs/getting-started/updating#rolling-back-to-an-older-release 입니다. 기존 게시 요약에는 시작 전 대기 입력과 중단된 started 입력의 구분, unknown의 후속 입력 차단, Bot Chat 전달 실패의 자동 재전달 금지, Gateway runtime 기록 이후의 구버전 DB 호환성 제한이 없어 meaningful change로 판단합니다. 과거 llms.txt 원문과 행 단위 비교는 하지 않았으므로 각 문서나 기능의 최초 추가·변경 시점을 확정하지 않습니다. published_at은 후보 Last-Modified이며 기능 출시일이 아니고 collected_at은 후보 탐지 시각입니다. content_hash는 지정 후보 식별값을 그대로 유지합니다. 공식 Releases 본문·repository 개별 변경·설치 버전 및 실제 운영 상태는 확인하지 않았으므로 릴리스 적용·장애·복구·업데이트 성공을 주장하지 않습니다. 추가 child·delegate_task·deep research와 운영 변경·복구 시험은 실행하지 않았습니다. 보안·breaking·교차신호 조건은 escalation 검토 후보로만 취급합니다.",
+      "published_at": "2026-12-07T03:09:13Z",
       "source_grade": "official",
       "source_kind": "docs",
       "stable_id": "official-docs:llms",
       "status": "active",
-      "title_ko": "Hermes 공식 문서: 세션 DB 보호 거부 대응, WAL 삭제 금지와 정리 작업 예외"
+      "title_ko": "Hermes 공식 문서: Gateway 전환 중단 작업의 자동 재실행 방지·구버전 DB 롤백 제한"
     },
     {
       "canonical_url": "https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6",
