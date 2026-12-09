@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>전민재 차장님 운영 아침 브리핑 — 2026-12-10</title>
+  <style>
+    :root { color-scheme: light; --ink:#152238; --muted:#5d6b7b; --line:#dce3eb; --bg:#f5f7fa; --card:#fff; --warn:#b54708; --bad:#b42318; --good:#067647; --navy:#16365c; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { max-width:900px; margin:32px auto; padding:0 20px 36px; }
+    header { background:linear-gradient(135deg,#16365c,#245486); color:#fff; padding:28px 30px; border-radius:14px 14px 0 0; }
+    h1 { font-size:24px; margin:0 0 6px; } h2 { font-size:17px; margin:0 0 12px; color:var(--navy); }
+    .sub { margin:0; color:#dbeafe; font-size:13px; } .card { background:var(--card); border:1px solid var(--line); border-top:0; padding:24px 30px; }
+    .summary { margin:0; font-size:17px; font-weight:700; } .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:14px 0 0; }
+    .metric { padding:12px; border:1px solid var(--line); border-radius:8px; background:#fbfcfe; } .metric b { display:block; font-size:20px; }
+    .label { color:var(--muted); font-size:12px; } .bad { color:var(--bad); } .warn { color:var(--warn); } .good { color:var(--good); }
+    section { border-top:1px solid var(--line); padding-top:20px; margin-top:22px; } ul { padding-left:20px; margin:0; } li + li { margin-top:10px; }
+    .source { color:var(--muted); font-size:12px; margin-top:4px; } .note { background:#fff8e8; border-left:4px solid #e49a18; padding:12px 14px; margin:12px 0 0; }
+    footer { color:var(--muted); font-size:12px; padding:16px 0 0; }
+    @media (max-width:620px){ .grid { grid-template-columns:repeat(2,1fr); } header,.card { padding:22px 20px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>전민재 차장님 운영 아침 브리핑</h1>
+    <p class="sub">대상 기간 2026-12-09 06:30 → 2026-12-10 06:39 KST · 운영 인수인계</p>
+  </header>
+  <article class="card">
+    <p class="summary">결론 — MJJEON AI NEWS 수집기와 Hermes 공식 업데이트 감지기가 각각 연속 실패 상태입니다. 이 기간에 운영 복구·재개·게시·예약 변경은 확인되지 않았습니다.</p>
+
+    <section>
+      <h2>운영 수치</h2>
+      <div class="grid" aria-label="운영 수치">
+        <div class="metric"><span class="label">Cron 총</span><b>18</b></div>
+        <div class="metric"><span class="label">Cron 정상</span><b class="good">15</b></div>
+        <div class="metric"><span class="label">검증 대기</span><b class="warn">0</b></div>
+        <div class="metric"><span class="label">Cron 실패</span><b class="bad">3</b></div>
+      </div>
+      <p><strong>Cron</strong> — 총 18 · 정상 15 · 미기록 0 · 검증 대기 0 · 실패 3</p>
+      <p><strong>검증 대기</strong> — 없음</p>
+      <p><strong>실패 이름</strong> — default/MJJEON AI NEWS — Neoguri hourly collector, default/Codex 주간 한도 주의·경고(일시중지·기존 마지막 오류), neoguri/MJJEON Hermes official update detector</p>
+      <p><strong>Kanban</strong> — 진행 0 · 막힘 0</p>
+    </section>
+
+    <section>
+      <h2>직전 24시간 인수인계</h2>
+      <ul>
+        <li><strong class="bad">06:00:53 KST · 수집기</strong> — default의 <em>MJJEON AI NEWS — Neoguri hourly collector</em>가 <code>PUBLIC_REPO_UNSAFE</code>와 함께 종료 코드 1로 실패했습니다. 연속 실패는 23회로 보고되었습니다.<div class="source">근거: Cron 실행 읽기 확인 · system_event · 2026-12-10T06:00:53+09:00</div></li>
+        <li><strong class="bad">05:45:53 KST · 감지기</strong> — neoguri의 <em>MJJEON Hermes official update detector</em>가 <code>PUBLISH_FAILED</code>로 종료 코드 1을 기록했습니다. 연속 실패는 20회이며, 05:49 KST 확인 시 운영 수집·렌더·재개·원격 변경은 수행되지 않은 상태입니다.<div class="source">근거: Cron 실행 읽기 확인 및 Neoguri 대화 인계 · system_event/source_readback · 2026-12-10T05:45:53+09:00 / 05:49:51+09:00</div></li>
+      </ul>
+      <div class="note"><strong>운영 경계</strong> — 2026-12-09 19:52 KST 인계에서 차장님 명시 결정은 아직 대기로 확인되었습니다. 이후 조치가 허용되더라도 대상은 감지기 1건의 임시 중지에 한정된다는 전달이며, 자동 재개·게시 복구·후보 상태 변경은 포함되지 않습니다. 이는 직접 사용자 결정 요청으로 분류하지 않았습니다.</div>
+    </section>
+
+    <section>
+      <h2>Hermes 버전</h2>
+      <p><strong>설치</strong> v0.23.6 (2026.9.24) · <strong>공식 최신</strong> v1.0.0 · <strong class="warn">업데이트 필요: 예</strong></p>
+      <p class="source">설치 출처: 이 실행의 <code>hermes --version</code> 읽기 확인. 최신 출처: NousResearch 공식 GitHub Releases 최신 API (v1.0.0, 2026-12-08 공개).</p>
+    </section>
+
+    <section>
+      <h2>관련성·검증 범위</h2>
+      <ul>
+        <li>기준 시각 안의 system_event 또는 source_readback만 인수인계 항목으로 반영했습니다. 새 직접 사용자 결정 요청은 확인되지 않았습니다.</li>
+        <li>전 profile의 루트 HANDOFF는 ‘지금 상태’ 또는 ‘현재 상태’ 절만 대상으로 했고, 예림은 공식 HANDOFF의 기간 내 요약만 확인했습니다. 예림 대화와 저장소 원문은 열지 않았습니다.</li>
+        <li>시간 범위가 확인된 MEMORY·비예림 대화·Wiki 변경분은 조회했으며, 독립적인 추가 운영 항목은 반영하지 않았습니다. 외부 뉴스와 미검토 후보는 운영 브리핑에서 제외했습니다.</li>
+        <li>관련성 게이트 고정 검증: 8건 통과. 저장 대상에서 비밀 표식 발견: 0건.</li>
+      </ul>
+    </section>
+
+    <footer>작성 시각: 2026-12-10 06:39:53 KST · 배포·전송은 수행하지 않음</footer>
+  </article>
+</main>
+</body>
+</html>
