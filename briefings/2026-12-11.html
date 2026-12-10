@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>전민재 차장님 운영 아침 브리핑 · 2026-12-11</title>
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#60708a; --line:#dfe6ef; --paper:#fff; --bg:#f5f7fb; --accent:#165dca; --warn:#b45309; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { max-width:900px; margin:32px auto; padding:32px; background:var(--paper); border:1px solid var(--line); border-radius:16px; }
+    h1 { margin:0 0 4px; font-size:28px; } h2 { margin:30px 0 10px; font-size:20px; }
+    .meta,.note { color:var(--muted); } .summary { margin:18px 0; padding:16px; border-left:4px solid var(--accent); background:#eef5ff; font-weight:650; }
+    .metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; padding:0; list-style:none; }
+    .metrics li { padding:14px; border:1px solid var(--line); border-radius:10px; } .label { display:block; color:var(--muted); font-size:13px; } .value { font-size:21px; font-weight:750; }
+    ul { padding-left:22px; } li { margin:8px 0; } code { overflow-wrap:anywhere; } .warn { color:var(--warn); font-weight:700; }
+    footer { margin-top:30px; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>전민재 차장님 운영 아침 브리핑</h1>
+    <p class="meta">대상 기간: <time datetime="2026-12-10T06:30:00+09:00">2026-12-10 06:30 KST</time> 이후 ~ <time datetime="2026-12-11T06:38:41+09:00">2026-12-11 06:38 KST</time></p>
+  </header>
+
+  <p class="summary">결론: 새 운영 변경·지시는 없었습니다. 새벽 수집기 오류와 감지기 오류는 모두 이후 정상 상태로 확인됐으며, 현재 Cron 실패는 오래된 Codex 주간 한도 알림 1건뿐입니다.</p>
+
+  <section aria-labelledby="handoff-title">
+    <h2 id="handoff-title">직전 06:30 이후 인수인계</h2>
+    <ul>
+      <li><strong>수집기:</strong> 00·01시는 정상, 02·03시에 <code>PUBLIC_REPO_UNSAFE</code>가 두 차례 발생했습니다. 03:02 KST 읽기 확인에서 수집원 3곳과 공개 홈·목록·대상 X 상세는 정상이며, 내부 게시 목록과 Git의 차이는 정식 저장 전 X 항목 1개로 확인됐습니다. 현재 Cron 최근 상태는 정상입니다. <span class="note">근거: default 공식 인계, 03:02 KST; provenance: source_readback.</span></li>
+      <li><strong>저장 상태:</strong> 02:03 KST에 기존 X 후보와 공식 문서 rev39가 모두 <code>remote_verified</code> 및 정식 저장 상태(61행)로 확인됐습니다. 별도 미검토 X 2건은 계속 <code>detected</code> 상태이며, 이번 기간에 운영·예약 변경은 없었습니다. <span class="note">근거: default 공식 인계; provenance: source_readback.</span></li>
+      <li><strong>Hermes 감지기:</strong> 전날 17:45의 <code>PUBLISH_FAILED</code>는 연속 32회까지 기록됐으나, 02:45 KST 회차는 정상 종료되어 <code>failure_streak=0</code>으로 회복됐습니다. 예약 변경은 없습니다. <span class="note">근거: neoguri 대화 읽기 확인(17:51), default 공식 인계(02:45); provenance: source_readback.</span></li>
+      <li><strong>Kanban:</strong> 12-10 17:08 KST default의 v1.0.0 Kanban 스모크 카드가 완료됐습니다. <span class="note">근거: default 공식 현재 상태 요약; provenance: source_readback.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="metrics-title">
+    <h2 id="metrics-title">현재 수치</h2>
+    <ul class="metrics">
+      <li><span class="label">Cron — 총 / 정상</span><span class="value">18 / 17</span></li>
+      <li><span class="label">Cron — 검증 대기</span><span class="value">0</span><br><span class="note">실패로 분류하지 않음</span></li>
+      <li><span class="label">Cron — 실패</span><span class="value">1</span><br><span class="warn">default/Codex 주간 한도 주의·경고</span></li>
+      <li><span class="label">Kanban — 진행 / 막힘</span><span class="value">0 / 0</span></li>
+    </ul>
+    <p class="note">Cron 분류: <code>last_status=ok</code> 정상, 상태 미기록은 미기록, <code>REMOTE_UNVERIFIED</code>만 검증 대기, 그 밖의 <code>error</code>만 실패. 이번 집계의 미기록은 0건입니다.</p>
+  </section>
+
+  <section aria-labelledby="version-title">
+    <h2 id="version-title">Hermes 버전</h2>
+    <p>설치 <strong>v1.0.0 (2026.9.24)</strong> · 공식 최신 <strong>v1.0.0</strong> · <strong>update_needed: false</strong></p>
+    <p class="note">설치: 로컬 <code>hermes --version</code> 읽기 확인. 최신: NousResearch 공식 GitHub Releases latest API의 v1.0.0.</p>
+  </section>
+
+  <section aria-labelledby="validation-title">
+    <h2 id="validation-title">검증·제외</h2>
+    <ul>
+      <li>관련성 게이트 fixture 8건: PASS.</li>
+      <li>전 profile HANDOFF는 ‘지금 상태’·‘현재 상태’ 절만 탐색했고, 해당 절이 없는 profile HANDOFF 본문은 열지 않았습니다. default는 공식 인계에서 기간 내 요약만 확인했습니다.</li>
+      <li>기간 내 Wiki 갱신은 기록 보관·분류 성격으로, 독립적인 새 운영 변경·사용자 지시·현재 사고 근거가 아니어서 본문 항목에서 제외했습니다. 외부 뉴스는 포함하지 않았습니다.</li>
+      <li>배포, 페이지 게시, Discord 전송은 수행하지 않았습니다.</li>
+    </ul>
+  </section>
+
+  <footer>생성: <time datetime="2026-12-11T06:38:41+09:00">2026-12-11 06:38:41 KST</time> · 고광렬 운영 아침 브리핑</footer>
+</main>
+</body>
+</html>
