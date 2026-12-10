@@ -3,13 +3,13 @@
     {
       "canonical_url": "https://hermes-agent.nousresearch.com/docs/llms.txt",
       "detail_url": "hermes/items/official-docs-llms.html",
-      "judgment": "공식 Docs의 실질적인 운영 참고 정보 보완으로 게시합니다. 지정 후보 snapshot과 제공된 기존 게시 항목만 후보 비교 입력으로 사용했으며 전체 상태 파일은 다시 읽지 않았습니다. 지정 read-only GET으로 redirect 뒤 최종 URL https://hermes-agent.nousresearch.com/docs/llms.txt 및 https://github.com/NousResearch/hermes-agent 에서 각각 HTTP 200을 확인했습니다. web_extract는 URL 한 개씩 char_limit=12000으로 llms.txt와 연결된 https://hermesagent.com/docs/getting-started/updating 을 직접 조회했고, 생략된 문서 목록과 Updating의 필요한 구간은 native read_file의 offset/limit으로 읽었습니다. Updating 본문의 Bundled desktop updates, Background update pre-staging 및 별도 앱의 공유 데이터 설명에서 게시 근거를 확인했습니다. 기존 게시 요약에 없는 백그라운드 준비·적용 경계와 stable·canary 데이터 비격리성이 meaningful change의 근거이며, 방금 도입된 기능이라고 주장하지 않습니다. title_original은 llms.txt의 원문 제목을 보존합니다. published_at은 후보 Last-Modified로 기능 출시일이 아니며 collected_at은 후보 탐지 시각입니다. content_hash는 지정 후보 식별값을 유지하며 현재 조회 본문의 재계산 해시라고 주장하지 않습니다. 공식 Releases 본문·개별 저장소 변경·현재 설치 상태를 확인하지 않았으므로 릴리스 적용·장애·복구·업데이트 성공을 주장하지 않습니다. 추가 child·delegate_task·deep research, context-mode/MCP 코드 실행과 운영 변경·복구 시험은 실행하지 않았습니다. 보안·breaking·교차신호 조건은 escalation 검토 후보로만 취급합니다.",
-      "published_at": "2026-12-09T01:25:33Z",
+      "judgment": "공식 Docs의 실질적인 운영 참고 정보 보완으로 게시합니다. 지정 후보 snapshot과 제공된 기존 게시 항목만 후보 비교 입력으로 사용했으며 전체 상태 파일은 다시 읽지 않았습니다. 지정 read-only GET으로 redirect 뒤 최종 URL https://hermes-agent.nousresearch.com/docs/llms.txt 및 https://github.com/NousResearch/hermes-agent 에서 각각 HTTP 200을 확인했습니다. web_extract는 URL 한 개씩 char_limit=12000으로 llms.txt와 연결된 Updating 문서를 직접 조회했고, llms.txt의 생략된 중간 목록은 native read_file의 offset/limit으로 읽었습니다. Updating 조회 결과의 최종 URL은 https://hermesagent.com/docs/getting-started/updating 이며, 반환 본문의 설치 방식별 표와 소스 설치 stable 채널·설치 도구 재실행 설명에서 게시 근거를 확인했습니다. 제공된 기존 게시 요약에 기본 stable 정책과 지속·일회성 main 선택 및 채널별 후퇴 경계가 없어 meaningful change로 판단하지만 방금 도입된 기능이라고 주장하지 않습니다. title_original은 llms.txt의 원문 제목을 보존합니다. published_at은 후보 Last-Modified로 기능 출시일이 아니며 collected_at은 후보 탐지 시각입니다. content_hash는 지정 후보 식별값을 유지하며 현재 조회 본문의 재계산 해시라고 주장하지 않습니다. 공식 Releases 본문·개별 저장소 변경·현재 설치 상태를 확인하지 않았으므로 릴리스 적용·장애·복구·업데이트 성공을 주장하지 않습니다. 추가 child·delegate_task·deep research, context-mode/MCP 코드 실행과 운영 변경·복구 시험은 실행하지 않았습니다. 보안·breaking·교차신호 조건은 escalation 검토 후보로만 취급합니다.",
+      "published_at": "2026-12-08T12:32:06Z",
       "source_grade": "official",
       "source_kind": "docs",
       "stable_id": "official-docs:llms",
       "status": "active",
-      "title_ko": "Hermes 공식 문서: Desktop 업데이트 사전 준비와 stable·canary의 공유 데이터 경계"
+      "title_ko": "Hermes 공식 문서: 소스 설치의 stable 기본 채널과 main 선택·롤백 경계"
     },
     {
       "canonical_url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0",
