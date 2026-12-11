@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>전민재 차장님 운영 아침 브리핑 · 2026-12-12</title>
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#60708a; --line:#dfe6ef; --paper:#fff; --bg:#f5f7fb; --accent:#165dca; --warn:#b45309; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { max-width:900px; margin:32px auto; padding:32px; background:var(--paper); border:1px solid var(--line); border-radius:16px; }
+    h1 { margin:0 0 4px; font-size:28px; } h2 { margin:30px 0 10px; font-size:20px; }
+    .meta,.note { color:var(--muted); } .summary { margin:18px 0; padding:16px; border-left:4px solid var(--accent); background:#eef5ff; font-weight:650; }
+    .metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; padding:0; list-style:none; }
+    .metrics li { padding:14px; border:1px solid var(--line); border-radius:10px; } .label { display:block; color:var(--muted); font-size:13px; } .value { font-size:21px; font-weight:750; }
+    ul { padding-left:22px; } li { margin:8px 0; } code { overflow-wrap:anywhere; } .warn { color:var(--warn); font-weight:700; }
+    footer { margin-top:30px; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>전민재 차장님 운영 아침 브리핑</h1>
+    <p class="meta">대상 기간: <time datetime="2026-12-11T06:30:00+09:00">2026-12-11 06:30 KST</time> 이후 ~ <time datetime="2026-12-12T06:42:19+09:00">2026-12-12 06:42 KST</time></p>
+  </header>
+
+  <p class="summary">결론: 공식 업데이트 감지기는 12-11 09:45~12:45 KST에 원인 미확정 검증 실패 4회를 기록했으나, 현재 마지막 실행(12-12 05:45)은 정상입니다. 수동 재실행·게시·예약 변경은 확인되지 않았습니다.</p>
+
+  <section aria-labelledby="handoff-title">
+    <h2 id="handoff-title">직전 06:30 이후 인수인계</h2>
+    <ul>
+      <li><strong>공식 업데이트 감지:</strong> 09:45, 10:45, 11:45, 12:45 KST 실행이 모두 <code>REMOTE_UNVERIFIED</code>로 종료됐습니다. 후보는 검토·렌더·정식 저장 전 단계로 남았고 하위 원인은 확인되지 않았습니다. 12-12 05:45 KST 마지막 실행은 <code>ok</code>입니다. <span class="note">근거: neoguri 기간 한정 대화 읽기 확인(09:51·10:49·11:49·12:48 KST) 및 현재 Cron 읽기 확인; provenance: source_readback / system_event.</span></li>
+      <li><strong>지시·결정:</strong> 기간 내 직접 사용자 지시 또는 새 결정 요청은 확인되지 않았습니다. 진단 보강안은 승인 전 보류 상태이며, 이를 운영 변경으로 기록하지 않았습니다. <span class="note">근거: default 공식 기간 인계 및 neoguri 기간 한정 대화; provenance: source_readback.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="metrics-title">
+    <h2 id="metrics-title">현재 수치</h2>
+    <ul class="metrics">
+      <li><span class="label">Cron — 총 / 정상</span><span class="value">17 / 16</span></li>
+      <li><span class="label">Cron — 검증 대기</span><span class="value">0</span><br><span class="note">해당 이름 없음 · 실패로 분류하지 않음</span></li>
+      <li><span class="label">Cron — 실패</span><span class="value">1</span><br><span class="warn">default/Codex 주간 한도 주의·경고</span></li>
+      <li><span class="label">Kanban — 진행 / 막힘</span><span class="value">0 / 0</span></li>
+    </ul>
+    <p>Cron 총 17 · 정상 16.</p>
+    <p>Cron 검증 대기 0 · 이름 없음.</p>
+    <p>Cron 실패 1 · 이름: <strong>default/Codex 주간 한도 주의·경고</strong>.</p>
+    <p>Kanban 진행 0 · 막힘 0.</p>
+    <p class="note">분류 기준: <code>last_status=ok</code>는 정상, 상태 미기록은 미기록, 마지막 오류가 <code>REMOTE_UNVERIFIED</code>인 경우만 검증 대기, 그 밖의 <code>error</code>만 실패입니다. 이번 집계의 미기록은 0건입니다. 현재 정상인 감지기의 과거 검증 실패는 검증 대기·실패 수에 중복 산입하지 않았습니다.</p>
+  </section>
+
+  <section aria-labelledby="version-title">
+    <h2 id="version-title">Hermes 버전</h2>
+    <p>설치 <strong>v1.0.0 (2026.9.24)</strong> · 공식 최신 <strong>v1.0.2</strong> · <strong>update_needed: true</strong></p>
+    <p class="note">설치: 로컬 <code>hermes --version</code> 읽기 확인. 최신: NousResearch 공식 GitHub Releases의 Latest 표기(v1.0.2).</p>
+  </section>
+
+  <section aria-labelledby="validation-title">
+    <h2 id="validation-title">검증·제외</h2>
+    <ul>
+      <li>관련성 게이트 fixture 8건: PASS.</li>
+      <li>전 profile의 루트 HANDOFF는 ‘지금 상태’·‘현재 상태’ 제목만 조회했습니다. default는 공식 인계에서 기간 내 업무 요약만 사용했습니다.</li>
+      <li>MEMORY는 기간 한정 후보가 없었습니다. 비-default 대화는 neoguri의 기간 내 기록만 선별했습니다. Wiki의 기간 한정 항목은 이력 보관·분류 성격으로 독립적인 새 운영 변경 근거가 아니어서 제외했습니다.</li>
+      <li>외부 뉴스는 운영 인수인계에서 제외했습니다. 공식 릴리스 페이지는 필수 버전 비교에만 사용했습니다.</li>
+      <li>비밀 표식 검사 0건. 배포, 페이지 게시, Discord 전송은 수행하지 않았습니다.</li>
+    </ul>
+  </section>
+
+  <footer>생성: <time datetime="2026-12-12T06:42:19+09:00">2026-12-12 06:42:19 KST</time> · 고광렬 운영 아침 브리핑</footer>
+</main>
+</body>
+</html>
