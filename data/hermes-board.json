@@ -1,6 +1,17 @@
 {
   "items": [
     {
+      "canonical_url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.2",
+      "detail_url": "hermes/items/github-release-477700309.html",
+      "judgment": "공식 GitHub 릴리스 원문과 최종 URL의 HTTP 200을 확인했다. 신규 패치 배포 및 운영 동작 변경이 있어 게시 대상으로 채택한다. 일부 E2E·인수 테스트 통과 면제를 주의사항으로 병기하며, 이를 보안 취약점이나 breaking 변경의 확정 발표로 확대 해석하지 않는다.",
+      "published_at": "2026-12-11T08:05:57Z",
+      "source_grade": "official",
+      "source_kind": "release",
+      "stable_id": "github-release:477700309",
+      "status": "공식 패치 확인 · 일부 E2E·인수 테스트 통과 면제 주의",
+      "title_ko": "Hermes Agent v1.0.2 공개: 데스크톱 배포 버전 통일·가져오기 복원 개선"
+    },
+    {
       "canonical_url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.1",
       "detail_url": "hermes/items/github-release-477430072.html",
       "judgment": "게시 적합. 후보 snapshot의 원문 제목·태그·본문이 공식 GitHub 릴리스와 일치하며, 후보 URL은 리디렉션 후에도 동일한 공식 URL에서 HTTP 200으로 확인됐다. draft·prerelease가 아닌 안정 릴리스이고 운영상 의미 있는 변경이므로 대표 후보로 허용한다. 보안 항목은 escalation 후보일 뿐 자동 업데이트나 긴급 조치의 근거로 사용하지 않는다.",
