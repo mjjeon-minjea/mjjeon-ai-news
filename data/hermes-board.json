@@ -1,6 +1,17 @@
 {
   "items": [
     {
+      "canonical_url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.1",
+      "detail_url": "hermes/items/github-release-477430072.html",
+      "judgment": "게시 적합. 후보 snapshot의 원문 제목·태그·본문이 공식 GitHub 릴리스와 일치하며, 후보 URL은 리디렉션 후에도 동일한 공식 URL에서 HTTP 200으로 확인됐다. draft·prerelease가 아닌 안정 릴리스이고 운영상 의미 있는 변경이므로 대표 후보로 허용한다. 보안 항목은 escalation 후보일 뿐 자동 업데이트나 긴급 조치의 근거로 사용하지 않는다.",
+      "published_at": "2026-12-11T00:41:13Z",
+      "source_grade": "official",
+      "source_kind": "release",
+      "stable_id": "github-release:477430072",
+      "status": "reviewed",
+      "title_ko": "Hermes Agent v1.0.1 안정 패치 공개…설치 방식별 업데이트 경로 구분"
+    },
+    {
       "canonical_url": "https://hermes-agent.nousresearch.com/docs/llms.txt",
       "detail_url": "hermes/items/official-docs-llms.html",
       "judgment": "공식 Docs의 실질적인 운영 참고 정보 보완으로 게시합니다. 지정 후보 snapshot과 제공된 기존 게시 항목만 후보 비교 입력으로 사용했으며 전체 상태 파일은 다시 읽지 않았습니다. 지정 read-only GET으로 redirect 뒤 최종 URL https://hermes-agent.nousresearch.com/docs/llms.txt 및 https://github.com/NousResearch/hermes-agent 에서 각각 HTTP 200을 확인했습니다. web_extract는 URL 한 개씩 char_limit=12000으로 llms.txt와 연결된 https://hermesagent.com/docs/getting-started/updating 을 직접 조회했고, 생략된 문서 목록과 Updating의 필요한 구간은 native read_file의 offset/limit으로 읽었습니다. Updating 본문의 Bundled desktop updates, Background update pre-staging 및 별도 앱의 공유 데이터 설명에서 게시 근거를 확인했습니다. 기존 게시 요약에 없는 백그라운드 준비·적용 경계와 stable·canary 데이터 비격리성이 meaningful change의 근거이며, 방금 도입된 기능이라고 주장하지 않습니다. title_original은 llms.txt의 원문 제목을 보존합니다. published_at은 후보 Last-Modified로 기능 출시일이 아니며 collected_at은 후보 탐지 시각입니다. content_hash는 지정 후보 식별값을 유지하며 현재 조회 본문의 재계산 해시라고 주장하지 않습니다. 공식 Releases 본문·개별 저장소 변경·현재 설치 상태를 확인하지 않았으므로 릴리스 적용·장애·복구·업데이트 성공을 주장하지 않습니다. 추가 child·delegate_task·deep research, context-mode/MCP 코드 실행과 운영 변경·복구 시험은 실행하지 않았습니다. 보안·breaking·교차신호 조건은 escalation 검토 후보로만 취급합니다.",
