@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-12-14 운영 아침 브리핑</title>
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#5e6a7d; --line:#dce3ec; --warn:#9a3b12; --bg:#f6f8fb; --card:#fff; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.6; }
+    main { max-width:860px; margin:32px auto; padding:0 20px 36px; }
+    header, section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin-top:14px; }
+    h1 { font-size:1.45rem; margin:0 0 4px; }
+    h2 { font-size:1rem; margin:0 0 10px; }
+    p, li { margin:7px 0; }
+    .meta, small { color:var(--muted); }
+    .lead { font-weight:650; font-size:1.05rem; }
+    .incident { border-left:4px solid var(--warn); }
+    .numbers { font-variant-numeric:tabular-nums; }
+    code { background:#eef2f7; padding:1px 4px; border-radius:4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>운영 아침 브리핑</h1>
+      <div class="meta">기준 구간: 2026-12-13 06:30 ~ 2026-12-14 06:30 KST · 생성: 2026-12-14 06:41 KST</div>
+      <p class="lead">공개 홈의 Docs41/Docs40 불일치 원인은 아직 미확정입니다. 재게시·강제 승격·코드·예약 변경은 하지 않았습니다.</p>
+    </header>
+
+    <section class="incident">
+      <h2>직전 구간 인수인계</h2>
+      <ul>
+        <li>03:45~05:45 KST에 <code>REMOTE_VERIFY_FAILED</code>가 3회 발생했습니다.</li>
+        <li>05:49 KST 확인에서 공개 목록·상세·보관함은 Git과 일치했으나, 홈만 Docs40이었습니다. Docs41은 published 상태였고 내부 저장·cursor는 40으로 기록되었습니다.</li>
+        <li>실제 홈 writer·렌더 입력 경계, writer/profile·예약 인과, 최초 실패 응답은 미확정입니다. 다음 자연 회차 06:45 KST는 이 브리핑 생성 시점에 미확인입니다.</li>
+      </ul>
+      <small>증거 ID: default-handoff-hermes-home-remote-2026-12-14 · provenance: source_readback · 사건/변경 시각: 2026-12-14 03:45~05:49 KST</small>
+    </section>
+
+    <section>
+      <h2>운영 현황</h2>
+      <p class="numbers"><strong>Cron</strong> — 총 17 · 정상 15 · 검증 대기 0 · 미기록 0 · 실패 2: Codex 주간 한도 주의·경고, MJJEON Hermes official update detector</p>
+      <p class="numbers"><strong>Kanban</strong> — 진행 0 · 막힘 0</p>
+      <p><strong>Hermes</strong> — 설치 <code>v1.0.0</code> · 공식 최신 <code>v1.0.3</code> · <code>update_needed: true</code>. 설치 변경은 수행하지 않았습니다.</p>
+      <small>Cron·Kanban은 06:41 KST 조회값입니다. Hermes 설치 버전은 로컬 CLI, 최신 버전은 NousResearch 공식 GitHub Releases API로 확인했습니다.</small>
+    </section>
+
+    <section>
+      <h2>판단</h2>
+      <p>새로운 직접 지시나 의사결정 요청은 확인되지 않았습니다. 홈 불일치의 원인 근거가 확보되기 전에는 상태 승격이나 재게시를 진행하지 않습니다.</p>
+    </section>
+  </main>
+</body>
+</html>
