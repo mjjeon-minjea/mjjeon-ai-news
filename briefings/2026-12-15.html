@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-12-15 운영 아침 브리핑</title>
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#5e6a7d; --line:#dce3ec; --warn:#9a3b12; --bg:#f6f8fb; --card:#fff; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.6; }
+    main { max-width:860px; margin:32px auto; padding:0 20px 36px; }
+    header, section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin-top:14px; }
+    h1 { font-size:1.45rem; margin:0 0 4px; }
+    h2 { font-size:1rem; margin:0 0 10px; }
+    p, li { margin:7px 0; }
+    .meta, small { color:var(--muted); }
+    .lead { font-weight:650; font-size:1.05rem; }
+    .incident { border-left:4px solid var(--warn); }
+    .numbers { font-variant-numeric:tabular-nums; }
+    code { background:#eef2f7; padding:1px 4px; border-radius:4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>운영 아침 브리핑</h1>
+      <div class="meta">기준 구간: 2026-12-14 06:30 ~ 2026-12-15 06:30 KST · 생성: 2026-12-15 06:41 KST</div>
+      <p class="lead">v1.0.4 공개 후 공개면·내부 보드 정합 이슈가 발생했습니다. 예약의 최근 실행은 정상으로 복귀했지만, 후보의 원격 검증·저장·커서와 홈·목록 동시 정합은 최신 인계로 확인되지 않았습니다.</p>
+    </header>
+
+    <section class="incident">
+      <h2>직전 구간 인수인계</h2>
+      <ul>
+        <li>12/14 08:10 KST: v1.0.3 Kanban smoke가 완료되었습니다. 새 의사결정 요청은 확인되지 않았습니다.</li>
+        <li>12/14 11:12 KST: <code>qms-staging-watch</code>가 한 차례 실패했으나, 12/15 06:19 KST 최근 실행은 정상입니다.</li>
+        <li>12/15 00:45~01:00 KST: 공식 업데이트 감지기가 360초 초과했고, v1.0.4는 공개 상태이나 정식 저장 전으로 기록됐습니다. 01:00 예약 수집도 한 차례 실패했으며, 공개 5경로와 Git은 일치했지만 내부 목록·보드·월 보관함 정합 및 게시 지문은 불일치로 기록됐습니다.</li>
+        <li>수동 재개·재게시·상태 승격·예약 변경은 수행하지 않았습니다. 홈 작성 주체는 미확정이며, 다음 판단 기준은 원격 검증·저장·커서와 홈·목록의 동시 정합입니다.</li>
+      </ul>
+      <small>증거: default 공식 인계 요약 · provenance: source_readback · 사건 시각: 2026-12-14 08:10, 11:12 및 2026-12-15 00:45~01:00 KST</small>
+    </section>
+
+    <section>
+      <h2>운영 현황</h2>
+      <p class="numbers"><strong>Cron</strong> — 총 20 · 정상 19 · 미기록 1: B-2·C 확인 12/15 아침 메일 본문 (1회) · 검증 대기 0: 없음 · 실패 0: 없음</p>
+      <p class="numbers"><strong>Kanban</strong> — 진행 0 · 막힘 0</p>
+      <p><strong>Hermes</strong> — 설치 <code>v1.0.3 (2026.9.24)</code> · 공식 최신 <code>v1.0.4</code> · <code>update_needed: true</code>. 설치 변경은 수행하지 않았습니다.</p>
+      <small>Cron은 전 프로필 20건의 최근 상태를 분류했습니다. <code>ok</code>만 정상으로, 미기록은 별도로 집계했으며 검증 대기를 실패로 합산하지 않았습니다. Hermes 설치 버전은 로컬 CLI, 최신 버전은 NousResearch 공식 GitHub Releases API로 확인했습니다.</small>
+    </section>
+
+    <section>
+      <h2>판단</h2>
+      <p>현재 자동 실행의 회복만으로 공개·내부 정합이 해소됐다고 판단하지 않습니다. 새 직접 지시나 명시적 의사결정 요청은 없으며, 최신 근거가 확인되기 전 수동 재개·재게시·상태 승격은 진행하지 않습니다.</p>
+    </section>
+  </main>
+</body>
+</html>
