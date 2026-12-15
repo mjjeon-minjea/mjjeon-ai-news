@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>전민재 차장님 운영 아침 브리핑 · 2026-12-16</title>
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#667085; --line:#dce3ee; --panel:#f7f9fc; --accent:#1e5eff; --good:#167a4a; --warn:#9a6700; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#eef2f7; color:var(--ink); font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif; line-height:1.6; }
+    main { max-width:920px; margin:32px auto; padding:0 20px; }
+    header, section { background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px; margin:14px 0; box-shadow:0 4px 18px rgba(28,39,65,.04); }
+    h1 { margin:0 0 6px; font-size:1.55rem; letter-spacing:-.02em; }
+    h2 { margin:0 0 12px; font-size:1.05rem; }
+    p { margin:8px 0; }
+    .muted, small { color:var(--muted); }
+    .summary { border-left:4px solid var(--accent); background:#f3f6ff; padding:13px 16px; border-radius:8px; font-weight:650; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .metric { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; }
+    .metric b { display:block; margin-top:2px; font-size:1.45rem; }
+    ul { margin:0; padding-left:1.25rem; }
+    li { margin:10px 0; }
+    .good { color:var(--good); font-weight:700; }
+    .warn { color:var(--warn); font-weight:700; }
+    details { margin-top:10px; border-top:1px solid var(--line); padding-top:10px; }
+    summary { cursor:pointer; color:#344054; }
+    footer { color:var(--muted); font-size:.84rem; padding:8px 4px 24px; }
+    @media (max-width:620px) { main { margin:16px auto; } header, section { padding:18px; } .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>운영 아침 브리핑</h1>
+    <p class="muted">전민재 차장님 · 2026-12-16 06:30 KST</p>
+    <p class="muted">범위: 2026-12-15 06:30 KST 초과 ~ 2026-12-16 06:30 KST 이하의 운영 인수인계</p>
+    <p class="summary">결론: 새 운영 지시 1건과 Wiki 정리 진행이 확인됐다. 현재 집계상 Cron은 모두 정상이고, Kanban은 진행 2건·막힘 0건이다. 즉시 의사결정 요청은 없다.</p>
+  </header>
+
+  <section>
+    <h2>운영 변경·인수인계</h2>
+    <ul>
+      <li>
+        <strong>MAIN 인수검사 자동 수집용 비밀값 등록 지시가 기록됐다.</strong> Production에만 적용되며, 다음 MAIN 배포부터 반영한다. 자동화가 켜진 뒤 첫 10분 정기 실행 성공으로 확인해야 하며, 현재 실행 성공은 아직 확인되지 않았다.
+        <br><small>근거: 2026-12-15 13:50 KST · source_readback · 허미나 전달 기록</small>
+      </li>
+      <li>
+        <strong>예림 Kanban smoke 완료가 인계에 기록됐다.</strong> 다른 담당 완료는 없음으로 기록됐다.
+        <br><small>근거: 2026-12-15 23:30 KST · source_readback · 예림 공식 HANDOFF 기간 요약</small>
+      </li>
+      <li>
+        <strong>두 예약 실패 이력이 기간 내 인계에 기록됐으나 현재 실패로 유지되지는 않았다.</strong> 대상은 MJJEON AI NEWS — Neoguri hourly collector와 MJJEON Hermes official update detector이며, 각 마지막 기간 내 실행은 06:01 및 05:46 KST에 정상으로 기록됐다.
+        <br><small>근거: 2026-12-15 23:30 KST · source_readback(예림 공식 HANDOFF), 2026-12-16 06:01/05:46 KST · system_event(Cron readback)</small>
+      </li>
+      <li>
+        <strong>Wiki 정리 배치가 06:22~06:29에 완료·후속 검토 대기 상태로 기록됐다.</strong> 48개 수신 기록을 정리했고, 47개는 역사 보존으로 유지했다. 역사 지식 후보 1건은 준비·검토 대기이며, 작업자 완료·승인·공개는 아직 없다.
+        <br><small>근거: 2026-12-16 06:22/06:29 KST · source_readback · Wiki 운영 로그</small>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>운영 지표</h2>
+    <div class="grid">
+      <div class="metric"><span>Cron</span><b class="good">총 20 · 정상 20</b><small>검증 대기 0 · 실패 0</small></div>
+      <div class="metric"><span>Kanban</span><b>진행 2 · 막힘 0</b><small>06:30 시점 보드 집계</small></div>
+      <div class="metric"><span>Hermes 설치</span><b>v1.0.4</b><small>빌드 2026.9.24 · Docker 설치</small></div>
+      <div class="metric"><span>공식 최신</span><b>v1.0.4</b><small>업데이트 필요: 아니오</small></div>
+    </div>
+    <p><strong>Cron 상태:</strong> 총 20 / 정상 20 / 검증 대기 0(없음) / 실패 0(없음). 상태 분류는 각 작업의 마지막 실행 상태를 기준으로 했으며, 과거 실패 이력은 현재 실패로 계산하지 않았다.</p>
+    <p><strong>Kanban 상태:</strong> 진행 2 / 막힘 0.</p>
+    <details>
+      <summary>정상 Cron 작업 20개 보기</summary>
+      <ul>
+        <li>qms-staging-watch</li><li>MJJEON AI NEWS — Neoguri hourly collector</li><li>Default+role Gateway supervisor keeper</li><li>Codex 주간 한도 주의·경고</li><li>calendar-yesterday-sync</li><li>MJJEON X — attach Grok originals</li><li>all-profile-conversation-close</li><li>Hermes v0.21.0 cutover result relay</li><li>QMS MAIN 진행상황 — 15분 보고</li><li>v0227-progress-5m</li><li>일일 디스크 점검 · 85% 이상 상위 10개 보고</li><li>헤르메스 에이전트팀 일일보고 Gmail</li><li>B-2·C 확인 12/15 아침 메일 본문 (1회)</li><li>B-2·C 확인 12/14 너구리 수집기 실제 모델 (1회)</li><li>고광렬 06:30 KST 아침 브리핑</li><li>jjakgwi-wiki-daily-close-kst</li><li>jjakgwi-wiki-curation-6h-kst</li><li>jjakgwi-conversation-growth-review-6h-kst</li><li>MJJEON Hermes official update detector</li><li>MJJEON Drive YouTube web ingest</li>
+      </ul>
+    </details>
+  </section>
+
+  <section>
+    <h2>확인 필요</h2>
+    <ul>
+      <li><strong>다음 MAIN 배포 이후:</strong> 자동 수집의 첫 10분 정기 실행 성공 여부를 확인해야 한다. 현재 실행 성공으로 해석하지 않는다.<br><small>근거: 2026-12-15 13:50 KST · source_readback</small></li>
+      <li><strong>의사결정 요청:</strong> 없음. 신선한 직접 사용자 결정 요청은 확인되지 않았다.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>버전 확인</h2>
+    <p>설치 버전은 <strong>Hermes Agent v1.0.4 (2026.9.24)</strong>이며, 공식 GitHub Releases의 안정 최신 버전도 <strong>v1.0.4</strong>다. 설치 커밋 표식과 공식 안정 릴리스가 일치해 업데이트 필요는 <strong>아니오</strong>로 기록했다.</p>
+    <p><small>근거: 2026-12-16 06:30 KST · system_event(설치 CLI) / source_readback(공식 GitHub Releases)</small></p>
+  </section>
+
+  <footer>포함 기준: 허용된 provenance와 기간 내 생성·변경·지시·사고 근거가 있는 운영 항목만 포함했다. 변경 없는 과거 backlog와 외부 뉴스는 제외했다.</footer>
+</main>
+</body>
+</html>
