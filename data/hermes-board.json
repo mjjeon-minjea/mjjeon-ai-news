@@ -1,6 +1,17 @@
 {
   "items": [
     {
+      "canonical_url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.5",
+      "detail_url": "hermes/items/github-release-484741981.html",
+      "judgment": "원격 장비 관리와 스킬 검토 방식이 달라지는 공식 패치다. 해당 기능을 쓰는 운영자는 적용 전 검증을 권장한다.",
+      "published_at": "2026-12-16T13:28:21Z",
+      "source_grade": "official",
+      "source_kind": "release",
+      "stable_id": "github-release:484741981",
+      "status": "정식 출시",
+      "title_ko": "Hermes Agent v1.0.5 출시…SSH 장비에 이름 붙이고 Codex 한도 초기화 시각 확인"
+    },
+    {
       "canonical_url": "https://hermes-agent.nousresearch.com/docs/llms.txt",
       "detail_url": "hermes/items/official-docs-llms.html",
       "judgment": "공식 문서 색인과 연결된 Updating & Uninstalling(https://hermesagent.com/docs/getting-started/updating)의 Pre-update snapshot, Full pre-update backup, Rolling back to an older release 항목을 대조했습니다. 기존 게시물의 플러그인 비활성화·메모리 대체 설명에 없던 개별 파일 크기 제한, 백업 실패 시 업데이트 지속 여부, 세션 DB 복원 조건을 운영 정보로 보완합니다. 색인과 공식 저장소의 최종 URL은 각각 https://hermes-agent.nousresearch.com/docs/llms.txt 및 https://github.com/NousResearch/hermes-agent 이며 모두 HTTP 200을 확인했습니다. 색인의 수정 시각이 없어 게시·수집 시각은 후보 탐지 시각으로 표시합니다. 해당 설명의 최초 추가일이나 특정 버전 출시를 뜻하지 않습니다. 실제 설치 상태나 백업 결과는 확인하지 않았으며 보안·호환성 단절·교차신호는 추가 검토 후보로만 취급합니다.",
