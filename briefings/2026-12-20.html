@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>전민재 차장님 운영 아침 브리핑 · 2026-12-20</title>
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#5d6a7d; --line:#dce3ec; --bg:#f5f7fb; --card:#fff; --accent:#2457a6; --warn:#9a5600; --bad:#b42318; --ok:#157347; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:ui-sans-serif,system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; background:var(--bg); color:var(--ink); line-height:1.58; }
+    main { max-width:960px; margin:0 auto; padding:34px 22px 48px; }
+    header { border-bottom:3px solid var(--accent); padding-bottom:18px; }
+    h1 { margin:0 0 6px; font-size:clamp(1.45rem,3vw,2rem); letter-spacing:-.03em; }
+    h2 { margin:30px 0 12px; font-size:1.15rem; }
+    h3 { margin:0 0 5px; font-size:1rem; }
+    p { margin:8px 0; }
+    .sub, .meta, .source { color:var(--muted); font-size:.9rem; }
+    .lead { margin:20px 0; padding:16px 18px; border-left:5px solid var(--bad); background:#fff5f4; border-radius:0 10px 10px 0; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+    .metric { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+    .metric strong { display:block; font-size:1.35rem; }
+    .metric.fail strong { color:var(--bad); }
+    .metric.ok strong { color:var(--ok); }
+    .metric.pending strong { color:var(--warn); }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:11px; padding:15px 17px; margin:10px 0; }
+    .stamp { display:inline-block; margin-right:8px; padding:2px 8px; background:#edf3ff; color:#244d91; border-radius:999px; font-size:.79rem; font-weight:700; }
+    .note { background:#eef6ff; border:1px solid #cfe0f5; border-radius:9px; padding:12px 14px; }
+    ul { padding-left:1.25rem; }
+    footer { margin-top:30px; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); font-size:.85rem; }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>전민재 차장님 운영 아침 브리핑</h1>
+    <p class="sub">2026-12-20 · 인수인계 범위: 2026-12-19 06:30 → 2026-12-20 06:30 KST</p>
+  </header>
+
+  <section class="lead" aria-label="결론">
+    <strong>결론:</strong> MJJEON Hermes 공식 업데이트 감지기가 05:46 KST 설치 기록 불일치로 실패 상태입니다. 별도로 QMS staging 검사에서 lint 오류 3건·경고 135건이 확인되어 기존·신규 정비는 보류 상태입니다. 기간 내 새 직접 의사결정 요청은 확인되지 않았습니다.
+  </section>
+
+  <section>
+    <h2>직전 24시간 인수인계</h2>
+
+    <article class="card">
+      <h3>M-22 r3 메인 보류 해소</h3>
+      <p><span class="stamp">2026-12-19 20:08–20:21 KST</span>메인 쓰기 제한 9개가 적용되었고 72/72 검사를 통과했습니다. 경영진 주간업무현황만 추가되었으며, 메인 배포는 Ready로 인계되었습니다. staging은 그대로 유지되었습니다.</p>
+      <p class="source">근거 시각: 20:08, 20:21 · 출처: source_readback</p>
+    </article>
+
+    <article class="card">
+      <h3>QMS 테스트웹 비로그인 열람 제한 적용</h3>
+      <p><span class="stamp">2026-12-20 01:18–01:25 KST</span>7개 표의 비로그인 읽기 제한이 반영되었습니다. 인계 기준 32/32 검사와 REST 7/7은 통과했고, 경영진 로그인 후 4개 화면도 일치했습니다.</p>
+      <p class="source">근거 시각: 01:18, 01:25:37, 01:25:51 · 출처: source_readback</p>
+    </article>
+
+    <article class="card">
+      <h3>QMS staging 검사 경고 보류</h3>
+      <p><span class="stamp">2026-12-20 05:38 KST</span>인수검사 표시 갱신은 정합성·구조·로그인 검사를 통과했지만 lint 오류 3건과 경고 135건이 허용 기준 50건을 초과했습니다. 기존 및 새로 관측된 UI 경고 5건을 포함해 별도 승인 전 정비는 보류입니다.</p>
+      <p class="source">근거 시각: 05:07, 05:38 · 출처: source_readback</p>
+    </article>
+
+    <article class="card">
+      <h3>Hermes 공식 업데이트 감지기 실패</h3>
+      <p><span class="stamp">2026-12-20 05:46 KST</span>설치 기록 불일치로 감지기가 종료했으며 연속 실패 72회를 보고했습니다. 이 인수인계 범위에는 수동 재실행이나 복구 적용이 없습니다.</p>
+      <p class="source">근거 시각: 05:46:03, 05:47:09 · 출처: system_event</p>
+    </article>
+
+    <p class="note"><strong>의사결정:</strong> 기간 내 fresh direct-user decision request는 확인되지 않았습니다.</p>
+  </section>
+
+  <section>
+    <h2>Cron 현황</h2>
+    <div class="grid" aria-label="Cron 집계">
+      <div class="metric"><span class="meta">총</span><strong>21</strong></div>
+      <div class="metric ok"><span class="meta">정상</span><strong>20</strong></div>
+      <div class="metric pending"><span class="meta">검증 대기</span><strong>0</strong></div>
+      <div class="metric fail"><span class="meta">실패</span><strong>1</strong></div>
+    </div>
+    <p><strong>총 21 · 정상 20 · 검증 대기 0 · 실패 1 · 미기록 0</strong></p>
+    <p><strong>실패 이름:</strong> MJJEON Hermes official update detector</p>
+    <p class="source">분류: last_status=ok는 정상, last_status 미기록은 미기록, last_error의 REMOTE_UNVERIFIED는 검증 대기, 그 밖의 error만 실패입니다. 검증 대기를 실패로 계산하지 않았습니다.</p>
+  </section>
+
+  <section>
+    <h2>Kanban 현황</h2>
+    <p><strong>진행 1 · 막힘 1</strong> <span class="meta">(read-only board snapshot)</span></p>
+    <p class="source">현재 수치는 지표입니다. 변경 없는 과거 done·blocked 백로그는 인수인계 항목으로 합성하지 않았습니다.</p>
+  </section>
+
+  <section>
+    <h2>Hermes 버전</h2>
+    <p><strong>설치:</strong> v1.0.7 (Docker) · <strong>공식 최신:</strong> <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.7">v1.0.7</a> · <strong>업데이트 필요:</strong> 아니오</p>
+    <p class="source">설치값은 로컬 버전 명령, 최신값은 NousResearch 공식 GitHub Releases latest API로 확인했습니다.</p>
+  </section>
+
+  <section>
+    <h2>검증·범위</h2>
+    <ul>
+      <li>관련성 회귀 fixture 8건: PASS</li>
+      <li>비밀 마커 검사: 저장 HTML·snapshot·색인 대상 0건</li>
+      <li>예림(default) 대화 원문은 열지 않았고, 기간이 확인되는 공식 인계 요약만 사용했습니다.</li>
+      <li>시간 한정 Wiki 조회의 06:21·06:25 기록은 history capture·screening 결과여서 독립적인 운영 결과로 합성하지 않았습니다.</li>
+      <li>외부 뉴스는 운영 인수인계에서 제외했습니다.</li>
+    </ul>
+  </section>
+
+  <footer>
+    생성 기준: 2026-12-20 06:30 KST · Discord 전송, index.html 변경, 페이지 배포는 수행하지 않았습니다.
+  </footer>
+</main>
+</body>
+</html>
