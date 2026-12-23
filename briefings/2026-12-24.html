@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-12-24 운영 아침 브리핑</title>
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#5f6b7a; --line:#d9e0e8; --panel:#f7f9fc; --ok:#126b42; --warn:#a15c00; --bad:#b42318; --link:#165db8; }
+    body { max-width: 940px; margin: 0 auto; padding: 40px 22px 64px; font-family: "Noto Sans KR", system-ui, sans-serif; color:var(--ink); line-height:1.62; }
+    h1 { margin:0 0 4px; font-size:1.75rem; } h2 { margin:30px 0 10px; font-size:1.18rem; }
+    .meta { color:var(--muted); margin:0; font-size:.94rem; } .lead { background:#edf5ff; border-left:4px solid var(--link); padding:14px 16px; margin:22px 0; }
+    .card { border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:12px 0; background:#fff; }
+    .metrics { margin:8px 0; padding:10px 12px; border-radius:7px; background:var(--panel); overflow-wrap:anywhere; }
+    .ok { color:var(--ok); } .warn { color:var(--warn); } .bad { color:var(--bad); }
+    ul { margin:8px 0 0; padding-left:22px; } li { margin:9px 0; } small { color:var(--muted); display:block; margin-top:4px; }
+    footer { border-top:1px solid var(--line); margin-top:32px; padding-top:14px; color:var(--muted); font-size:.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>전민재 차장님 운영 아침 브리핑</h1>
+    <p class="meta">2026-12-24 06:43 KST · 범위: 2026-12-23 06:30 KST 이후 운영 인수인계</p>
+  </header>
+
+  <section class="lead" aria-labelledby="conclusion">
+    <h2 id="conclusion">결론</h2>
+    <p><strong>운영 인수인계상 완료 5건이 확인됐고, qms-staging-watch는 06:14 KST 정상으로 회복했습니다.</strong> 다만 Hermes 공식 업데이트 감지기는 05:46 KST에도 오류 상태이며, 현재 설치판 v1.0.8은 공식 최신 v1.1.0보다 낮아 업데이트가 필요합니다.</p>
+  </section>
+
+  <section aria-labelledby="handoff">
+    <h2 id="handoff">직전 이후 확인된 운영 변화</h2>
+    <div class="card">
+      <strong>완료 5건</strong> — 06:33~06:36 KST Knowledge revision 3건, 13:40 KST MDT 검토 P, 17:32 KST 기술검증 전용 MDT 알림 훅 완료가 인계 요약에 기록됐습니다.
+      <small>id: handoff-default-current-2026-12-23T23:30+09:00 · provenance: source_readback · evidence timestamp: 2026-12-23 23:30 KST</small>
+    </div>
+    <div class="card">
+      <strong class="ok">회복</strong> — qms-staging-watch는 2026-12-24 06:14:23 KST 마지막 실행이 정상입니다. 전일 오류 이력은 현재 상태를 대신하지 않으며, 회복된 것으로만 반영했습니다.
+      <small>id: cron-6b9a20818809-2026-12-24T06:14:23+09:00 · provenance: system_event · evidence timestamp: 2026-12-24 06:14 KST</small>
+    </div>
+    <div class="card">
+      <strong class="bad">현재 사고</strong> — MJJEON Hermes official update detector는 2026-12-24 05:46:10 KST 마지막 실행이 오류였고, INSTALLATION_MISMATCH로 168회 연속 실패를 보고했습니다. 수동 재실행·일시정지 여부는 이 브리핑에서 결정으로 추정하지 않습니다.
+      <small>id: cron-3437d1fe4d01-2026-12-24T05:46:10+09:00 · provenance: system_event · evidence timestamp: 2026-12-24 05:46 KST</small>
+    </div>
+    <div class="card">
+      <strong class="warn">Hermes 버전</strong> — 설치: v1.0.8 (2026.9.24). 공식 최신: v1.1.0. 업데이트 필요: 예.
+      <small>id: github-nous-hermes-agent-release-v1.1.0 · provenance: source_readback · evidence timestamp: 2026-12-24 06:30 KST · 공식 GitHub Releases의 Latest 표기 대조</small>
+    </div>
+    <p class="meta">새로운 직접 사용자 결정 요청은 이 범위에서 확인되지 않았습니다. 상태나 보류 수치만으로 결정 필요를 만들지 않았습니다.</p>
+  </section>
+
+  <section aria-labelledby="cron">
+    <h2 id="cron">Cron 현재 집계</h2>
+    <p class="metrics"><strong>총 20</strong> — 전 프로필 등록 작업의 마지막 상태 기준</p>
+    <p class="metrics"><strong class="ok">정상 19</strong> — default: qms-staging-watch · MJJEON AI NEWS — Neoguri hourly collector · Default+role Gateway supervisor keeper · Codex 주간 한도 주의·경고 · calendar-yesterday-sync · MJJEON X — attach Grok originals · all-profile-conversation-close · QMS MAIN 진행상황 — 15분 보고 · v0227-progress-5m · 일일 디스크 점검 · 80% 이상 Drive 이관 · 헤르메스 에이전트팀 일일보고 Gmail · QMS MAIN 인수검사 HOLD·복구 감시 (평일 07:00~17:50) · QMS MAIN 인수검사 HOLD·복구 감시 (평일 18:00·18:10) · doilchul: MDT-SSAC_SNAC-메일접수 · gwangryeol: 고광렬 06:30 KST 아침 브리핑 · jjakgwi: jjakgwi-wiki-daily-close-kst · jjakgwi-wiki-curation-6h-kst · jjakgwi-conversation-growth-review-6h-kst · neoguri: MJJEON Drive YouTube web ingest</p>
+    <p class="metrics"><strong class="warn">검증 대기 0</strong> — 해당 이름 없음</p>
+    <p class="metrics"><strong class="bad">실패 1</strong> — neoguri: MJJEON Hermes official update detector</p>
+    <p class="metrics"><strong>미기록 0</strong> — 해당 이름 없음</p>
+    <small>분류 기준: 마지막 상태가 ok면 정상, 오류 상세에 REMOTE_UNVERIFIED가 있으면 검증 대기, 그 밖의 error만 실패, 마지막 상태가 없으면 미기록.</small>
+  </section>
+
+  <section aria-labelledby="kanban">
+    <h2 id="kanban">Kanban 현재 집계</h2>
+    <p class="metrics"><strong>진행 0</strong> — running 카드 없음</p>
+    <p class="metrics"><strong>막힘 2</strong> — 현재 board snapshot 기준. 이 중 1건은 2026-12-23 17:33 KST 생성된 기술검증 전용 보류이며, 기존 보류 카드의 상태만으로 추가 조치나 사용자 결정을 추정하지 않았습니다.</p>
+    <small>id: kanban-snapshot-2026-12-24T06:30+09:00 · provenance: system_event · evidence timestamp: 2026-12-24 06:30 KST</small>
+  </section>
+
+  <footer>
+    관련성 점검: 범위 내 신규·변경·현재 사고만 반영했습니다. 과거 완료·보류 항목과 외부 뉴스는 운영 인수인계에서 제외했습니다. Discord 전송, 배포, index.html 변경은 수행하지 않았습니다.
+  </footer>
+</body>
+</html>
