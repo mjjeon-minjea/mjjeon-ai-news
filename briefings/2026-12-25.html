@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-12-25 운영 아침 브리핑</title>
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#5f6b7a; --line:#d9e0e8; --panel:#f7f9fc; --ok:#126b42; --warn:#a15c00; --bad:#b42318; --link:#165db8; }
+    body { max-width:940px; margin:0 auto; padding:40px 22px 64px; font-family:"Noto Sans KR",system-ui,sans-serif; color:var(--ink); line-height:1.62; }
+    h1 { margin:0 0 4px; font-size:1.75rem; } h2 { margin:30px 0 10px; font-size:1.18rem; }
+    .meta { color:var(--muted); margin:0; font-size:.94rem; } .lead { background:#edf5ff; border-left:4px solid var(--link); padding:14px 16px; margin:22px 0; }
+    .card { border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:12px 0; background:#fff; }
+    .metrics { margin:8px 0; padding:10px 12px; border-radius:7px; background:var(--panel); overflow-wrap:anywhere; }
+    .ok { color:var(--ok); } .warn { color:var(--warn); } .bad { color:var(--bad); }
+    ul { margin:8px 0 0; padding-left:22px; } li { margin:9px 0; } small { color:var(--muted); display:block; margin-top:4px; }
+    footer { border-top:1px solid var(--line); margin-top:32px; padding-top:14px; color:var(--muted); font-size:.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>전민재 차장님 운영 아침 브리핑</h1>
+    <p class="meta">2026-12-25 07:23 KST · 범위: 2026-12-25 06:30 KST 이후 운영 인수인계</p>
+  </header>
+
+  <section class="lead" aria-labelledby="conclusion">
+    <h2 id="conclusion">결론</h2>
+    <p><strong>직전 06:30 KST 이후 새 공식 업무 인계 요약은 미확인이고, Cron 오류 2건이 확인됐습니다.</strong> 06:30 정기 브리핑 실행은 중단됐으며, Hermes 공식 업데이트 감지기는 06:46 KST에도 오류였습니다. Kanban은 진행 0건·막힘 2건의 현재 수치이나, 막힘 카드의 기간 내 변경 근거는 없어 신규 사고나 결정 요청으로 올리지 않았습니다.</p>
+  </section>
+
+  <section aria-labelledby="handoff">
+    <h2 id="handoff">직전 이후 확인된 운영 변화</h2>
+    <div class="card">
+      <strong class="warn">공식 인계</strong> — 예림(default) 공식 인계에서 직전 06:30 KST 이후임이 확인되는 업무 인계 요약을 확보하지 못했습니다. 예림 대화 원문·저장소와 과거 항목으로 보완하지 않았으며, 다른 프로필 HANDOFF도 ‘지금 상태’·‘현재 상태’ 제목 절에 기간 내 근거가 없어 반영하지 않았습니다.
+      <small>id: handoff-gate-2026-12-25T07:23+09:00 · provenance: source_readback · evidence timestamp: 2026-12-25 07:23 KST</small>
+    </div>
+    <div class="card">
+      <strong class="bad">Cron 현재 사고 1</strong> — 고광렬 06:30 KST 아침 브리핑의 정기 실행은 06:51 KST 마지막 상태가 error: interrupted였습니다. 07:14 KST에는 직접 재실행이 진행 중인 상태로 관측됐습니다.
+      <small>id: cron-45524b9c23ba-2026-12-25T06:51:57+09:00 · provenance: system_event · evidence timestamp: 2026-12-25 06:51 KST</small>
+    </div>
+    <div class="card">
+      <strong class="bad">Cron 현재 사고 2</strong> — MJJEON Hermes official update detector는 06:46 KST에 오류가 났고 INSTALLATION_MISMATCH 및 193회 연속 실패를 보고했습니다. 상태만으로 사용자 결정이나 수동 조치를 추정하지 않았습니다.
+      <small>id: cron-3437d1fe4d01-2026-12-25T06:46:22+09:00 · provenance: system_event · evidence timestamp: 2026-12-25 06:46 KST</small>
+    </div>
+    <div class="card">
+      <strong class="ok">기간 내 정상 실행</strong> — qms-staging-watch(07:00), MJJEON AI NEWS — Neoguri hourly collector(07:01), 인수검사 MAIN 12-25 07:00 첫 회차 감시 결과만 전달(07:03), MDT-SSAC_SNAC-메일접수(07:05), QMS MAIN 인수검사 HOLD·복구 감시(07:11)가 정상 완료로 확인됐습니다.
+      <small>id: cron-fresh-ok-snapshot-2026-12-25T07:23+09:00 · provenance: system_event · evidence timestamp: 2026-12-25 07:23 KST</small>
+    </div>
+    <p class="meta">직접 사용자 지시와 명시적 결정 요청은 이 범위의 확인 가능 근거에서 찾지 못했습니다.</p>
+  </section>
+
+  <section aria-labelledby="cron">
+    <h2 id="cron">Cron 현재 집계</h2>
+    <p class="metrics"><strong>총 21</strong> — active·paused 작업의 마지막 상태 기준이며 완료된 일회성 작업은 제외했습니다.</p>
+    <p class="metrics"><strong class="ok">정상 19</strong> — default: qms-staging-watch · default: MJJEON AI NEWS — Neoguri hourly collector · default: Default+role Gateway supervisor keeper · default: Codex 주간 한도 주의·경고 · default: calendar-yesterday-sync · default: MJJEON X — attach Grok originals · default: all-profile-conversation-close · default: QMS MAIN 진행상황 — 15분 보고 · default: v0227-progress-5m · default: 일일 디스크 점검 · 80% 이상 Drive 이관 · default: 헤르메스 에이전트팀 일일보고 Gmail · default: QMS MAIN 인수검사 HOLD·복구 감시 (평일 07:00~17:50) · default: QMS MAIN 인수검사 HOLD·복구 감시 (평일 18:00·18:10) · doilchul: MDT-SSAC_SNAC-메일접수 · doilchul: MDT-SSAC_SNAC-완료확인 · jjakgwi: jjakgwi-wiki-daily-close-kst · jjakgwi: jjakgwi-wiki-curation-6h-kst · jjakgwi: jjakgwi-conversation-growth-review-6h-kst · neoguri: MJJEON Drive YouTube web ingest</p>
+    <p class="metrics"><strong class="warn">검증 대기 0</strong> — 해당 이름 없음</p>
+    <p class="metrics"><strong class="bad">실패 2</strong> — gwangryeol: 고광렬 06:30 KST 아침 브리핑 · neoguri: MJJEON Hermes official update detector</p>
+    <p class="metrics"><strong>미기록 0</strong> — 해당 이름 없음</p>
+    <small>id: cron-snapshot-2026-12-25T07:23+09:00 · provenance: system_event · evidence timestamp: 2026-12-25 07:23 KST · 분류: ok=정상, REMOTE_UNVERIFIED=검증 대기, 그 밖의 error=실패, 마지막 상태 없음=미기록.</small>
+  </section>
+
+  <section aria-labelledby="kanban">
+    <h2 id="kanban">Kanban 현재 집계</h2>
+    <p class="metrics"><strong>진행 0</strong> — triage·todo·scheduled·ready·running·review 모두 0건입니다.</p>
+    <p class="metrics"><strong>막힘 2</strong> — 현재 board snapshot 기준입니다. 기간 내 생성·변경·사고 근거가 확인되지 않은 기존 막힘은 인수인계와 결정 항목에서 제외했습니다.</p>
+    <small>id: kanban-snapshot-2026-12-25T07:23+09:00 · provenance: system_event · evidence timestamp: 2026-12-25 07:23 KST</small>
+  </section>
+
+  <section aria-labelledby="hermes">
+    <h2 id="hermes">Hermes 버전</h2>
+    <p class="metrics"><strong>설치 v1.1.1 (2026.9.24) · 공식 최신 v1.1.1 · 업데이트 필요: 아니오</strong></p>
+    <small>id: hermes-version-2026-12-25T07:17+09:00 · provenance: source_readback · evidence timestamp: 2026-12-25 07:17 KST · 설치판은 Hermes CLI, 최신판은 NousResearch/hermes-agent 공식 GitHub Releases의 Latest(v1.1.1)로 대조했습니다.</small>
+  </section>
+
+  <footer>
+    관련성 점검: 기간 내 신규·변경·현재 사고만 인수인계로 반영했습니다. 과거 완료·보류 및 외부 뉴스는 제외했고, 상태만으로 결정 필요를 만들지 않았습니다. Discord 전송, 배포, index.html 변경은 수행하지 않았습니다.
+  </footer>
+</body>
+</html>
